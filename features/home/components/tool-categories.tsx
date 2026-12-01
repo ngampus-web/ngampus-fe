@@ -4,7 +4,6 @@ import Link from "next/link"
 
 import { SectionHeading } from "@/components/shared/section-heading"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { ComingSoonService } from "./coming-soon-service"
 import type { PageContent } from "@/features/content/api"
 import { homeDefault } from "@/features/content/defaults/home"
@@ -79,20 +78,13 @@ export function ToolCategories({
       className="w-full scroll-mt-16 px-5 pt-8 pb-16 text-plum-900 sm:px-8 md:pt-12 md:pb-20 lg:min-h-[732px] lg:pt-16"
     >
       <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-10 md:gap-14">
-        <div className="flex flex-col items-center gap-5">
-          <SectionHeading
-            title={title}
-            as="h1"
-            description={content.description}
-            align="center"
-            className="gap-4 [&_h1]:text-[clamp(2rem,4.5vw,3.5rem)] [&_h1]:leading-[1.08] [&_h1]:font-semibold [&_h1]:tracking-[-0.045em] [&_p]:max-w-[38rem] [&_p]:leading-relaxed [&_p]:text-plum-700"
-          />
-          {isPathEnabled(plagiarismPath, features) && (
-            <Button asChild size="pill" className="h-11 px-5">
-              <Link href={plagiarismPath}>Yuk Cek Sekarang</Link>
-            </Button>
-          )}
-        </div>
+        <SectionHeading
+          title={title}
+          as="h1"
+          description={content.description}
+          align="center"
+          className="gap-4 [&_h1]:text-[clamp(2rem,4.5vw,3.5rem)] [&_h1]:leading-[1.08] [&_h1]:font-semibold [&_h1]:tracking-[-0.045em] [&_p]:max-w-[38rem] [&_p]:leading-relaxed [&_p]:text-plum-700"
+        />
         <ul className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-6 lg:grid-cols-[repeat(auto-fit,minmax(10.5rem,1fr))]">
           {items.map(({ title, href, artwork, comingSoon }) => {
             const card = (
