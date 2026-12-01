@@ -9,22 +9,10 @@ import {
   formatStartPrice,
   plagiarismServices,
 } from "@/features/plagiarism/data/plagiarism"
+import { serviceArtwork } from "@/features/plagiarism/data/service-artwork"
 import { startPrices } from "@/features/plagiarism/services/document-config"
 import { getDocumentConfig } from "@/features/plagiarism/services/document-services"
 import { PLAGIARISM_SLUG_FEATURE, type FeatureFlags } from "@/lib/features"
-
-const serviceMascots = {
-  turnitin: {
-    src: "/images/mascot-cek-plagiasi.png",
-    width: 667,
-    height: 955,
-  },
-  "cek-ai": {
-    src: "/images/mascot-cek-ai-v2.png",
-    width: 646,
-    height: 947,
-  },
-}
 
 export async function FeaturedServices({
   features,
@@ -40,7 +28,7 @@ export async function FeaturedServices({
     .map((service, index) => ({ ...service, ...content.services[index] }))
     .filter(
       (service) =>
-        service.slug in serviceMascots &&
+        (service.slug === "turnitin" || service.slug === "cek-ai") &&
         features[PLAGIARISM_SLUG_FEATURE[service.slug]]
     )
 
@@ -52,24 +40,26 @@ export async function FeaturedServices({
       <SectionHeading
         title="Yuk, cek tugasmu di Ngampus"
         description="Pastikan tugas, makalah, dan skripsimu aman dari plagiasi serta deteksi AI sebelum dikumpulkan."
+        align="center"
       />
       <div className="grid gap-6 md:grid-cols-2">
         {services.map((service) => {
-          const mascot =
-            serviceMascots[service.slug as keyof typeof serviceMascots]
+          const artwork = serviceArtwork[service.slug]
+          const isPlagiarism = service.slug === "turnitin"
+          const actionLabel = isPlagiarism ? "Cek Plagiasi" : "Cek AI"
           return (
             <article
               key={service.slug}
               className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-6 lg:flex-row-reverse lg:items-center"
             >
-              <Image
-                src={mascot.src}
-                alt=""
-                width={mascot.width}
-                height={mascot.height}
-                sizes="160px"
-                className="mx-auto h-44 w-auto shrink-0 object-contain lg:h-48"
-              />
+              {artwork && (
+                <Image
+                  src={artwork}
+                  alt=""
+                  sizes="160px"
+                  className="mx-auto size-36 shrink-0 object-contain lg:size-40"
+                />
+              )}
               <div className="flex min-w-0 flex-1 flex-col items-start gap-5">
                 <div className="flex flex-col items-start gap-3">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-semibold tracking-[-0.02em] text-primary">
@@ -77,7 +67,7 @@ export async function FeaturedServices({
                     Best Seller
                   </span>
                   <h3 className="text-[22px] leading-7 font-semibold tracking-[-0.02em]">
-                    {service.title}
+                    {isPlagiarism ? actionLabel : service.title}
                   </h3>
                   <p className="leading-6 tracking-[-0.02em] text-black/70">
                     {service.description}
@@ -88,7 +78,7 @@ export async function FeaturedServices({
                 </p>
                 <Button asChild size="pill">
                   <Link href={`/cek-plagiarisme/${service.slug}`}>
-                    {service.slug === "turnitin" ? "Cek Plagiasi" : "Cek AI"}
+                    {actionLabel}
                   </Link>
                 </Button>
               </div>

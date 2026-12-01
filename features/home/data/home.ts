@@ -4,35 +4,6 @@ export const hero = {
     "Teman kuliahmu untuk berbagai kebutuhan dari Marketplace Account, Plagiarisme Checker, sampai Academic Tools",
 }
 
-export const toolCategories = {
-  title: ["Kebutuhan mahasiswa,", "lengkap di satu tempat"],
-  description:
-    "Dari tugas, skripsi, sampai artikel ilmiah bahkan butuh refreshing? Ngampus bantu kamu beresin berbagai urusan yang sering bikin kuliah makin ribet.",
-  items: [
-    {
-      title: "Marketplace Account",
-      description:
-        "Akses berbagai akun digital favoritmu, dari AI dan desain sampai hiburan.",
-      href: "/marketplace",
-      cta: "Beli Sekarang",
-    },
-    {
-      title: "Plagiarisme Checker",
-      description:
-        "Cek Turnitin dan AI, atau gunakan jasa parafrase untuk membantu menyempurnakan tulisanmu.",
-      href: "/cek-plagiarisme",
-      cta: "Cek Sekarang",
-    },
-    {
-      title: "File tools",
-      description:
-        "Gabungkan, kompres, dan ubah format file dengan mudah dan gratis!",
-      href: "/file-tools",
-      cta: "Coba Sekarang",
-    },
-  ],
-}
-
 export const whyNgampus = {
   title: "Kenapa harus Ngampus?",
   items: [

@@ -1,3 +1,5 @@
+import { turnitinDescription } from "../../plagiarism/data/plagiarism"
+
 export const plagiarismDefault = {
   title: "Cek tulisanmu sebelum dikumpulin",
   description:
@@ -5,9 +7,8 @@ export const plagiarismDefault = {
   services: [
     {
       slug: "turnitin",
-      title: "Cek Plagiasi Turnitin V2",
-      description:
-        "Cek similarity tugasmu dengan Turnitin, biar kamu bisa tahu bagian mana yang perlu diperbaiki",
+      title: "Cek Plagiasi",
+      description: turnitinDescription,
       cta: "Klik di sini",
     },
     {

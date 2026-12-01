@@ -28,33 +28,38 @@ export function WhyNgampus({
   content?: PageContent<"home">["whyNgampus"]
 }) {
   return (
-    <section className="bg-plum-700 text-white">
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-12 px-5 py-16 md:px-10 lg:gap-[85px] lg:p-20">
-        <SectionHeading title={content.title} />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <section className="mx-auto w-full max-w-[1320px] px-5">
+      <div className="flex flex-col gap-7 rounded-[28px] bg-surface-lilac px-4 py-10 text-plum-900 sm:gap-9 sm:px-8 sm:py-12 lg:px-14 lg:py-14">
+        <SectionHeading
+          title={content.title}
+          align="center"
+          className="[&_h2]:text-[clamp(1.75rem,4vw,3rem)] [&_h2]:font-semibold [&_h2]:tracking-[-0.04em]"
+        />
+        <ul className="grid gap-4 md:grid-cols-2">
           {content.items.map((item, index) => {
-            const Icon = Object.values(benefitIcons)[index]
+            const Icon = Object.values(benefitIcons)[index] ?? Layers
             return (
-              <Card
-                key={item.title}
-                className="min-h-[240px] justify-between gap-10 rounded-2xl bg-white p-6 text-base text-black ring-0 lg:min-h-[280px]"
-              >
-                <div
-                  className="flex size-15 shrink-0 items-center justify-center rounded-xl bg-plum-700"
-                  aria-hidden
-                >
-                  <Icon className="size-7 text-white" strokeWidth={1.75} />
-                </div>
-                <div className="flex flex-col gap-3">
-                  <h3 className="text-[22px] font-semibold tracking-[-0.02em]">
-                    {item.title}
-                  </h3>
-                  <p className="tracking-[-0.02em]">{item.description}</p>
-                </div>
-              </Card>
+              <li key={item.title}>
+                <Card className="h-full flex-row items-center gap-4 rounded-2xl border border-plum-900/5 bg-white p-4 text-plum-900 ring-0 sm:gap-5 sm:p-5 lg:p-6">
+                  <div
+                    className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary sm:size-12"
+                    aria-hidden
+                  >
+                    <Icon className="size-6 text-white" strokeWidth={1.75} />
+                  </div>
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <h3 className="text-lg leading-snug font-semibold tracking-[-0.02em] lg:text-xl">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-plum-700 lg:text-base">
+                      {item.description}
+                    </p>
+                  </div>
+                </Card>
+              </li>
             )
           })}
-        </div>
+        </ul>
       </div>
     </section>
   )

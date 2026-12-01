@@ -10,6 +10,7 @@ import {
   formatStartPrice,
   plagiarismServices,
 } from "@/features/plagiarism/data/plagiarism"
+import { serviceArtwork } from "@/features/plagiarism/data/service-artwork"
 import { PAGE_DEFAULTS } from "@/features/content/defaults"
 import {
   ALL_FEATURES_ON,
@@ -50,61 +51,44 @@ export function PlagiarismServices({
         <h1 className="sr-only">{content.title}</h1>
         {slides.length > 0 && <PromoBanner slides={slides} />}
         <div className="grid items-start gap-4 md:grid-cols-3">
-          {services.map((service) => (
-            <article
-              key={service.slug}
-              className="flex flex-col justify-between gap-6 rounded-2xl border border-line bg-white p-6"
-            >
-              <div className="flex flex-col gap-3">
-                {service.slug === "turnitin" && (
-                  <Image
-                    src="/images/mascot-cek-plagiasi.png"
-                    alt=""
-                    width={667}
-                    height={955}
-                    sizes="180px"
-                    className="mx-auto h-44 w-auto object-contain"
-                  />
-                )}
-                {service.slug === "cek-ai" && (
-                  <Image
-                    src="/images/mascot-cek-ai-v2.png"
-                    alt=""
-                    width={646}
-                    height={947}
-                    sizes="180px"
-                    className="mx-auto h-44 w-auto object-contain"
-                  />
-                )}
-                {service.slug === "parafrase-manual" && (
-                  <Image
-                    src="/images/mascot-parafrase.png"
-                    alt=""
-                    width={672}
-                    height={920}
-                    sizes="180px"
-                    className="mx-auto h-44 w-auto object-contain"
-                  />
-                )}
-                <h2 className="text-[22px] leading-7 font-semibold tracking-[-0.02em]">
-                  {service.title}
-                </h2>
-                <p className="text-sm leading-6 tracking-[-0.02em] text-subtle">
-                  {service.description}
-                </p>
-              </div>
-              <div className="flex flex-col items-start gap-4">
-                <p className="text-base font-semibold tracking-[-0.02em]">
-                  {formatStartPrice(startPrices[service.slug] ?? service.price)}
-                </p>
-                <Button asChild size="pill">
-                  <Link href={`/cek-plagiarisme/${service.slug}`}>
-                    {service.cta}
-                  </Link>
-                </Button>
-              </div>
-            </article>
-          ))}
+          {services.map((service) => {
+            const artwork = serviceArtwork[service.slug]
+            return (
+              <article
+                key={service.slug}
+                className="flex flex-col justify-between gap-6 rounded-2xl border border-line bg-white p-6"
+              >
+                <div className="flex flex-col gap-3">
+                  {artwork && (
+                    <Image
+                      src={artwork}
+                      alt=""
+                      sizes="160px"
+                      className="mx-auto size-40 object-contain"
+                    />
+                  )}
+                  <h2 className="text-[22px] leading-7 font-semibold tracking-[-0.02em]">
+                    {service.title}
+                  </h2>
+                  <p className="text-sm leading-6 tracking-[-0.02em] text-subtle">
+                    {service.description}
+                  </p>
+                </div>
+                <div className="flex flex-col items-start gap-4">
+                  <p className="text-base font-semibold tracking-[-0.02em]">
+                    {formatStartPrice(
+                      startPrices[service.slug] ?? service.price
+                    )}
+                  </p>
+                  <Button asChild size="pill">
+                    <Link href={`/cek-plagiarisme/${service.slug}`}>
+                      {service.cta}
+                    </Link>
+                  </Button>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </section>
       <section className="mx-auto flex w-full max-w-[1120px] flex-col gap-8 px-5 pb-16 md:px-10 lg:pb-20">
