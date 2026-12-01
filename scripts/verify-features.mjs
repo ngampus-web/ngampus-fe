@@ -185,7 +185,7 @@ sessionStorage.setItem(
 assert.equal(paymentRules.effectiveStatus(expired), "expired")
 await assert.rejects(previewGateway.startPayment(old.id))
 assert.throws(() => simulateStatus(old.id, "processing"))
-for (const slug of ["turnitin", "cek-ai", "parafrase-manual"]) {
+for (const slug of ["plagiarisme", "turnitin", "cek-ai", "parafrase-manual"]) {
   const d = {
     phone: "081234567890",
     amount: 7000,
@@ -195,15 +195,17 @@ for (const slug of ["turnitin", "cek-ai", "parafrase-manual"]) {
       title: slug,
       fileName: "Contoh.pdf",
       fileSize: 1024,
-      filters:
-        slug === "turnitin"
-          ? ["Exclude Quotes", "Exclude Small Matches: 20 %"]
-          : [],
+      filters: ["plagiarisme", "turnitin"].includes(slug)
+        ? ["Exclude Quotes", "Exclude Small Matches: 20 %"]
+        : [],
     },
   }
   const result = await previewGateway.createOrder(d)
   assert.equal(result.details.fileName, "Contoh.pdf")
-  assert.equal(result.details.filters.length, slug === "turnitin" ? 2 : 0)
+  assert.equal(
+    result.details.filters.length,
+    ["plagiarisme", "turnitin"].includes(slug) ? 2 : 0
+  )
   assert.throws(() =>
     paymentRules.validateDraft({
       ...d,
@@ -638,7 +640,7 @@ await submitCheckout({
   amount: 1,
   details: {
     kind: "document",
-    slug: "turnitin",
+    slug: "plagiarisme",
     fileId: "file",
     excludeQuotes: true,
     excludeSmallMatches: true,

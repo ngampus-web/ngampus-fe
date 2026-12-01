@@ -35,12 +35,12 @@ export default async function PlagiarismPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Beranda", path: "/" },
-          { name: "Cek Plagiarisme & Turnitin", path: "/cek-plagiarisme" },
+          { name: "Cek Plagiarisme", path: "/cek-plagiarisme" },
         ])}
       />
       <JsonLd
         data={itemListJsonLd({
-          name: "Layanan Cek Plagiarisme Turnitin, Cek AI & Parafrase Manual",
+          name: "Layanan Cek Plagiarisme, Cek AI & Parafrase Manual",
           items: activeServices.map((service) => ({
             name: service.title,
             path: `/cek-plagiarisme/${service.slug}`,

@@ -28,13 +28,13 @@ export async function FeaturedServices({
     .map((service, index) => ({ ...service, ...content.services[index] }))
     .filter(
       (service) =>
-        (service.slug === "turnitin" || service.slug === "cek-ai") &&
+        (service.slug === "plagiarisme" || service.slug === "cek-ai") &&
         features[PLAGIARISM_SLUG_FEATURE[service.slug]]
     )
 
   return (
     <section
-      aria-label="Layanan Turnitin dan Cek AI"
+      aria-label="Layanan Plagiarisme dan Cek AI"
       className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-5 py-16 md:px-10 lg:p-20"
     >
       <SectionHeading
@@ -45,7 +45,7 @@ export async function FeaturedServices({
       <div className="grid gap-6 md:grid-cols-2">
         {services.map((service) => {
           const artwork = serviceArtwork[service.slug]
-          const isPlagiarism = service.slug === "turnitin"
+          const isPlagiarism = service.slug === "plagiarisme"
           const actionLabel = isPlagiarism ? "Cek Plagiasi" : "Cek AI"
           return (
             <article

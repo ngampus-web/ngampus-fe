@@ -48,7 +48,11 @@ export function validateDraft(draft: OrderDraft) {
         "Lengkapi data pembeli, paket, dan durasi produk."
       )
   } else if (d.kind === "document") {
-    if (!["turnitin", "cek-ai", "parafrase-manual"].includes(d.slug))
+    if (
+      !["plagiarisme", "turnitin", "cek-ai", "parafrase-manual"].includes(
+        d.slug
+      )
+    )
       throw new UserFacingError("Layanan dokumen tidak valid.")
     if (
       !d.fileName?.toLowerCase().endsWith(".pdf") ||
@@ -126,5 +130,5 @@ export function formatFileSize(value: number) {
 export function orderBackHref(order: PaymentOrder) {
   return order.details.kind === "marketplace"
     ? `/marketplace/${encodeURIComponent(order.details.slug)}`
-    : `/cek-plagiarisme/${order.details.slug}`
+    : `/cek-plagiarisme/${order.details.slug === "turnitin" ? "plagiarisme" : order.details.slug}`
 }

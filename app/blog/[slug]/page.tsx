@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { notFound } from "next/navigation"
+import { notFound, permanentRedirect } from "next/navigation"
 
 import { Breadcrumb } from "@/components/layout/breadcrumb"
 import { JsonLd } from "@/components/shared/json-ld"
@@ -52,6 +52,7 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
   const { slug } = await params
   const post = await getBlogPost(slug)
   if (!post) notFound()
+  if (slug !== post.slug) permanentRedirect(`/blog/${post.slug}`)
   const path = `/blog/${post.slug}`
 
   return (

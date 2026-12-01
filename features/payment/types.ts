@@ -30,7 +30,7 @@ export type PaymentDetails =
     }
   | {
       kind: "document"
-      slug: "turnitin" | "cek-ai" | "parafrase-manual"
+      slug: "plagiarisme" | "turnitin" | "cek-ai" | "parafrase-manual"
       title: string
       fileName: string
       fileSize: number

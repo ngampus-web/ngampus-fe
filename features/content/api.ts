@@ -46,7 +46,7 @@ const LEGACY_GENERIC_DESCRIPTIONS: Partial<Record<ContentPage, string[]>> = {
     "Platform kuliah all-in-one: cek plagiasi, deteksi AI, akses AI premium, dan file tools untuk mahasiswa Indonesia.",
   ],
   plagiarism: [
-    "Cek similarity Turnitin, deteksi tulisan AI, atau parafrase manual.",
+    "Cek similarity dokumen, deteksi tulisan AI, atau parafrase manual.",
   ],
   marketplace: [
     "Beli akses ChatGPT, Claude, Gemini, Canva, CapCut, dan Spotify.",
@@ -58,18 +58,19 @@ function upgradePlagiarismCopy(content: PageContent<"plagiarism">) {
   return {
     ...content,
     services: content.services.map((service) =>
-      service.slug === "turnitin"
+      service.slug === "plagiarisme"
         ? {
             ...service,
             title:
-              service.title === "Cek Plagiasi Turnitin V2"
+              service.title === "Cek Plagiasi Plagiarisme V2"
                 ? defaults.title
                 : service.title,
-            description:
-              service.description ===
-              "Cek similarity tugasmu dengan Turnitin, biar kamu bisa tahu bagian mana yang perlu diperbaiki"
-                ? defaults.description
-                : service.description,
+            description: [
+              "Cek similarity tugasmu dengan Plagiarisme, biar kamu bisa tahu bagian mana yang perlu diperbaiki",
+              "Dokumenmu diperiksa dengan alternatif Plagiarisme menggunakan sistem Ngampus Similarity Checker dengan praktis dan terjangkau",
+            ].includes(service.description)
+              ? defaults.description
+              : service.description,
           }
         : service
     ),

@@ -413,11 +413,11 @@ export function PaymentFlow({
                           ],
                           ...details.reports.flatMap((r) => [
                             [
-                              `Laporan ${r.type === "ai" ? "AI" : "Turnitin"}`,
+                              `Laporan ${r.type === "ai" ? "AI" : "Plagiarisme"}`,
                               `${r.file.name} · ${formatFileSize(r.file.size)}`,
                             ],
                             [
-                              `Skor ${r.type === "ai" ? "AI" : "Turnitin"}`,
+                              `Skor ${r.type === "ai" ? "AI" : "Plagiarisme"}`,
                               `${r.initialScore}% → ${r.targetScore}%`,
                             ],
                           ]),
@@ -642,7 +642,7 @@ export function PaymentFlow({
                   onClick={() => void downloadResult()}
                   className="h-12 w-full rounded-full"
                 >
-                  {details.slug === "turnitin"
+                  {["plagiarisme", "turnitin"].includes(details.slug)
                     ? "Unduh Laporan Plagiasi"
                     : details.slug === "cek-ai"
                       ? "Unduh Laporan AI"
@@ -661,7 +661,7 @@ export function PaymentFlow({
                       {details.service === "combined" &&
                       !details.hasResultAiReport
                         ? "Unduh Laporan Pengecekan Akhir"
-                        : "Unduh Laporan Turnitin Akhir"}
+                        : "Unduh Laporan Plagiarisme Akhir"}
                     </Button>
                   )}
                 {live &&
@@ -678,7 +678,7 @@ export function PaymentFlow({
                   )}
                 {live &&
                   details.kind === "document" &&
-                  details.slug === "turnitin" &&
+                  ["plagiarisme", "turnitin"].includes(details.slug) &&
                   details.hasReceipt && (
                     <Button
                       disabled={busy}

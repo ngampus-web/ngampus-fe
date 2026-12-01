@@ -25,7 +25,7 @@ export const sections: { id: OrderSection; label: string }[] = [
 
 export const serviceLabels: Record<Kind, string> = {
   marketplace: "Marketplace Account",
-  turnitin: "Cek Turnitin",
+  turnitin: "Cek Plagiarisme",
   ai_check: "Cek AI",
   paraphrase: "Parafrase",
 }
@@ -45,7 +45,7 @@ export const historyStatus: Record<
   refunded: { label: "Dikembalikan", tone: "muted" },
 }
 
-// docs/ERD.md — Turnitin filter options.
+// docs/ERD.md — Plagiarisme filter options.
 const filterLabels: Record<string, string> = {
   exclude_quotes: "Tanpa Kutipan",
   exclude_bibliography: "Tanpa Bibliografi",

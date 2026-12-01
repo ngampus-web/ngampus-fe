@@ -54,7 +54,7 @@ function documentDetails(
   o: OrderDetail,
   d: Extract<OrderDetail["details"], { kind: "turnitin" | "ai_check" }>
 ): PaymentDetails {
-  const slug = d.kind === "turnitin" ? "turnitin" : "cek-ai"
+  const slug = d.kind === "turnitin" ? "plagiarisme" : "cek-ai"
   return {
     kind: "document",
     slug,
@@ -179,7 +179,11 @@ export const apiGateway = {
   /** The file is uploaded first; the server counts words and prices the order. */
   async createTurnitinOrder(draft: OrderDraft): Promise<PaymentOrder> {
     const d = draft.details
-    if (d.kind !== "document" || d.slug !== "turnitin" || !d.fileId)
+    if (
+      d.kind !== "document" ||
+      !["plagiarisme", "turnitin"].includes(d.slug) ||
+      !d.fileId
+    )
       return fail("Unggah dokumen PDF terlebih dahulu.")
     const res = await ordersApi.createTurnitin(
       {

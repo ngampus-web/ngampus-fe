@@ -1,7 +1,7 @@
 export const paraphraseServices = [
   {
     id: "turnitin",
-    label: "Parafrase Turnitin",
+    label: "Parafrase Plagiarisme",
     description: "Fokus mengurangi kemiripan tulisan.",
   },
   {
@@ -11,7 +11,7 @@ export const paraphraseServices = [
   },
   {
     id: "combined",
-    label: "Parafrase Turnitin & AI",
+    label: "Parafrase Plagiarisme & AI",
     description: "Dua kebutuhan dalam satu pesanan.",
   },
 ] as const

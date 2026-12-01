@@ -37,14 +37,14 @@ const rp = (value: number) => `Rp${num(value)}`
 /** "Start Rp …/file" per service card. */
 export function startPrices(c: DocumentConfig): Record<string, number> {
   return {
-    turnitin: c.turnitin.startingPrice,
+    plagiarisme: c.turnitin.startingPrice,
     "cek-ai": c.aiCheck.startingPrice,
     "parafrase-manual": c.paraphrase.minPrice,
   }
 }
 
 export function turnitinNoticeBody(t: TurnitinPricing) {
-  return `Dokumen yang kamu cek maksimal ${num(t.maxSizeMb)} MB, ${num(t.maxPages)} halaman, atau ${num(t.maxWords)} kata. Tenang, dokumenmu dijamin 100% No-Repository dan tidak tersimpan di database Turnitin.`
+  return `Dokumen yang kamu cek maksimal ${num(t.maxSizeMb)} MB, ${num(t.maxPages)} halaman, atau ${num(t.maxWords)} kata. Tenang, dokumenmu dijamin 100% No-Repository dan tidak tersimpan di database.`
 }
 
 export function aiCheckNoticeBody(a: AiCheckPricing) {
