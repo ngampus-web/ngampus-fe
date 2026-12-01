@@ -22,10 +22,11 @@ export async function FeaturedProducts() {
       aria-label="Produk marketplace"
       className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-5 py-16 md:px-10 lg:p-20"
     >
-      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col items-center gap-5">
         <SectionHeading
           title="Pilihan Akun untuk Kuliahmu"
           description="Temukan akun digital untuk belajar, berkarya, dan lebih produktif."
+          align="center"
         />
         <Link
           href="/marketplace"
