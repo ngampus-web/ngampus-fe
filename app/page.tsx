@@ -58,11 +58,7 @@ export default async function Home() {
       )}
       <AnnouncementBar announcement={content.announcement} />
       {page.visible.tools ? (
-        <ToolCategories
-          content={page.toolCategories}
-          features={features}
-          whatsapp={global.contacts.whatsapp}
-        />
+        <ToolCategories content={page.toolCategories} features={features} />
       ) : (
         <h1 className="sr-only">{HOME_PAGE_TITLE}</h1>
       )}
