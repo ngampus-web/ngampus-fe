@@ -10,7 +10,7 @@ export const homeDefault = {
     href: "#tools",
   },
   toolCategories: {
-    title: ["Kebutuhan mahasiswa,", "lengkap di satu tempat"],
+    title: ["Yuk, Kuliah Jadi Mudah", "Bareng Ngampus"],
     description:
       "Dari tugas, skripsi, sampai artikel ilmiah bahkan butuh refreshing? Ngampus bantu kamu beresin berbagai urusan yang sering bikin kuliah makin ribet.",
     items: [
@@ -29,7 +29,7 @@ export const homeDefault = {
         cta: "Cek Sekarang",
       },
       {
-        title: "File tools",
+        title: "File Tools",
         description:
           "Gabungkan, kompres, dan ubah format file dengan mudah dan gratis!",
         href: "/file-tools",

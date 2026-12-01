@@ -301,7 +301,7 @@ export function PlagiarismCheckout({
       <section className="mx-auto grid w-full max-w-[1100px] items-start gap-6 px-5 py-12 md:px-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.85fr)] lg:py-16">
         <div className="flex flex-col gap-2 lg:col-span-2">
           <h1 className="text-[28px] leading-tight font-medium tracking-[-0.02em] md:text-[36px]">
-            {service.title}
+            {service.slug === "turnitin" ? "Cek Plagiarisme" : service.title}
           </h1>
           <p className="max-w-[640px] text-sm leading-6 tracking-[-0.02em] text-subtle md:text-base">
             {service.description}

@@ -3,7 +3,6 @@ import { AnnouncementBar } from "@/components/layout/announcement-bar"
 import { JsonLd } from "@/components/shared/json-ld"
 import { Cta } from "@/features/home/components/cta"
 import { Faq } from "@/features/home/components/faq"
-import { Hero } from "@/features/home/components/hero"
 import { FeaturedProducts } from "@/features/home/components/featured-products"
 import { FeaturedServices } from "@/features/home/components/featured-services"
 import { Testimonials } from "@/features/home/components/testimonials"
@@ -58,9 +57,14 @@ export default async function Home() {
         <JsonLd data={faqJsonLd(content.faqs)} />
       )}
       <AnnouncementBar announcement={content.announcement} />
-      <Hero content={page.hero} />
-      {page.visible.tools && (
-        <ToolCategories content={page.toolCategories} features={features} />
+      {page.visible.tools ? (
+        <ToolCategories
+          content={page.toolCategories}
+          features={features}
+          whatsapp={global.contacts.whatsapp}
+        />
+      ) : (
+        <h1 className="sr-only">{HOME_PAGE_TITLE}</h1>
       )}
       {page.visible.benefits && <WhyNgampus content={page.whyNgampus} />}
       {(features.turnitin || features.ai_check) && (

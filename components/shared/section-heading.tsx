@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils"
 
 type SectionHeadingProps = {
   title: string | string[]
+  as?: "h1" | "h2"
   description?: string
   align?: "left" | "center"
   className?: string
@@ -9,6 +10,7 @@ type SectionHeadingProps = {
 
 export function SectionHeading({
   title,
+  as: Heading = "h2",
   description,
   align = "left",
   className,
@@ -23,13 +25,13 @@ export function SectionHeading({
         className
       )}
     >
-      <h2 className="text-[32px] leading-[1.2] font-medium tracking-[-0.02em] md:text-title">
+      <Heading className="text-[32px] leading-[1.2] font-medium tracking-[-0.02em] md:text-title">
         {lines.map((line, i) => (
           <span key={i} className="block">
             {line}
           </span>
         ))}
-      </h2>
+      </Heading>
       {description ? <p className="tracking-[-0.02em]">{description}</p> : null}
     </div>
   )

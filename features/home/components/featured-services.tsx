@@ -57,6 +57,8 @@ export async function FeaturedServices({
         {services.map((service) => {
           const mascot =
             serviceMascots[service.slug as keyof typeof serviceMascots]
+          const isPlagiarism = service.slug === "turnitin"
+          const actionLabel = isPlagiarism ? "Cek Plagiasi" : "Cek AI"
           return (
             <article
               key={service.slug}
@@ -77,7 +79,7 @@ export async function FeaturedServices({
                     Best Seller
                   </span>
                   <h3 className="text-[22px] leading-7 font-semibold tracking-[-0.02em]">
-                    {service.title}
+                    {isPlagiarism ? actionLabel : service.title}
                   </h3>
                   <p className="leading-6 tracking-[-0.02em] text-black/70">
                     {service.description}
@@ -88,7 +90,7 @@ export async function FeaturedServices({
                 </p>
                 <Button asChild size="pill">
                   <Link href={`/cek-plagiarisme/${service.slug}`}>
-                    {service.slug === "turnitin" ? "Cek Plagiasi" : "Cek AI"}
+                    {actionLabel}
                   </Link>
                 </Button>
               </div>

@@ -1,4 +1,7 @@
 import type { PromoSlide } from "../../../components/shared/promo-slides"
+export const turnitinDescription =
+  "Dokumenmu diperiksa dengan alternatif Turnitin menggunakan sistem Ngampus Similarity Checker dengan praktis dan terjangkau"
+
 export const plagiarismHub = {
   title: ["Cek tulisanmu", "sebelum dikumpulin"],
   description:
@@ -18,8 +21,7 @@ export const plagiarismServices: PlagiarismService[] = [
   {
     slug: "turnitin",
     title: "Cek Plagiasi Turnitin V2",
-    description:
-      "Cek similarity tugasmu dengan Turnitin, biar kamu bisa tahu bagian mana yang perlu diperbaiki",
+    description: turnitinDescription,
     price: 7000,
     summary:
       "Cek similarity satu dokumen. Laporan dan Digital Receipt tersedia di detail pesanan.",

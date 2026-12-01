@@ -53,6 +53,29 @@ const LEGACY_GENERIC_DESCRIPTIONS: Partial<Record<ContentPage, string[]>> = {
   ],
 }
 
+function upgradePlagiarismCopy(content: PageContent<"plagiarism">) {
+  const defaults = PAGE_DEFAULTS.plagiarism.services[0]
+  return {
+    ...content,
+    services: content.services.map((service) =>
+      service.slug === "turnitin"
+        ? {
+            ...service,
+            title:
+              service.title === "Cek Plagiasi Turnitin V2"
+                ? defaults.title
+                : service.title,
+            description:
+              service.description ===
+              "Cek similarity tugasmu dengan Turnitin, biar kamu bisa tahu bagian mana yang perlu diperbaiki"
+                ? defaults.description
+                : service.description,
+          }
+        : service
+    ),
+  }
+}
+
 export async function getPageContent<K extends ContentPage>(
   page: K
 ): Promise<PageContent<K>> {
@@ -63,6 +86,11 @@ export async function getPageContent<K extends ContentPage>(
   try {
     const content = (await serverGet<PageContent<K>>(`/content/pages/${page}`))
       .data
+    if (page === "plagiarism") {
+      return upgradePlagiarismCopy(
+        content as PageContent<"plagiarism">
+      ) as unknown as PageContent<K>
+    }
     return page === "creator"
       ? (upgradeCreatorGuide(
           content as PageContent<"creator">
