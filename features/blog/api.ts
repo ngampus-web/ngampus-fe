@@ -61,14 +61,19 @@ export async function getBlogPosts(params: {
 export async function getBlogPost(
   slug: string
 ): Promise<BlogPostDetail | null> {
-  try {
-    return (
-      await serverGet<BlogPostDetail>(`/blog/posts/${encodeURIComponent(slug)}`)
-    ).data
-  } catch (err) {
-    if (err instanceof ApiNotFoundError) return null
-    throw err
+  const candidates = new Set([slug, slug.replace(/plagiarisme/g, "turnitin")])
+  for (const candidate of candidates) {
+    try {
+      return (
+        await serverGet<BlogPostDetail>(
+          `/blog/posts/${encodeURIComponent(candidate)}`
+        )
+      ).data
+    } catch (err) {
+      if (!(err instanceof ApiNotFoundError)) throw err
+    }
   }
+  return null
 }
 
 const MONTHS = [

@@ -68,9 +68,10 @@ export const testimonials = {
 }
 
 export const similarityFaq = {
-  question: "Apakah hasil Turnitin di Ngampus sama dengan Turnitin kampus?",
+  question:
+    "Apakah hasil cek plagiarisme di Ngampus sama dengan pengecekan kampus?",
   answer:
-    "Ngampus menggunakan sistem pengecekan sendiri sebagai alternatif Turnitin, dengan hasil similarity yang kurang lebih dapat menjadi gambaran tingkat kemiripan dokumen. Persentase dapat berbeda tergantung sistem dan database yang digunakan",
+    "Ngampus menggunakan sistem pengecekan sendiri untuk cek plagiarisme, dengan hasil similarity yang kurang lebih dapat menjadi gambaran tingkat kemiripan dokumen. Persentase dapat berbeda tergantung sistem dan database yang digunakan",
 }
 
 export const faq = {
@@ -109,9 +110,10 @@ export const faq = {
         "Tentu. Dokumen hanya digunakan untuk proses pengecekan dan tidak disimpan secara permanen setelah proses selesai.",
     },
     {
-      question: "Apa perbedaan Turnitin Check, AI Check, dan Jasa Parafrase?",
+      question:
+        "Apa perbedaan Plagiarisme Check, AI Check, dan Jasa Parafrase?",
       answer:
-        "Turnitin Check untuk melihat similarity, AI Check untuk mengecek indikasi tulisan AI, sedangkan Jasa Parafrase membantu menyusun ulang tulisan untuk mengurangi similarity.",
+        "Plagiarisme Check untuk melihat similarity, AI Check untuk mengecek indikasi tulisan AI, sedangkan Jasa Parafrase membantu menyusun ulang tulisan untuk mengurangi similarity.",
     },
     {
       question: "Bagaimana jika proses pengecekan saya gagal?",

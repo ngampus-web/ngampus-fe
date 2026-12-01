@@ -32,14 +32,14 @@ async function loadLlmsData() {
 
 export async function buildLlmsTxt(): Promise<string> {
   const { global, prices, products, posts } = await loadLlmsData()
-  const turnitinPrice = formatRupiah(prices.turnitin ?? 7000)
+  const plagiarismePrice = formatRupiah(prices.plagiarisme ?? 7000)
   const aiPrice = formatRupiah(prices["cek-ai"] ?? 6000)
   const paraphrasePrice = formatRupiah(prices["parafrase-manual"] ?? 25000)
 
   const lines: string[] = [
     `# ${SITE_NAME}`,
     "",
-    `> Ngampus.co.id adalah platform kebutuhan kuliah all-in-one untuk mahasiswa Indonesia: layanan cek plagiarisme Turnitin murah (no repository) mulai ${turnitinPrice}/file, cek deteksi AI mulai ${aiPrice}/file, jasa parafrase manual mulai ${paraphrasePrice}, marketplace akun AI & aplikasi premium murah bergaransi (ChatGPT, Claude, Gemini, Perplexity, Canva, CapCut, Grammarly, dll.), serta file tools PDF online gratis 24 jam.`,
+    `> Ngampus.co.id adalah platform kebutuhan kuliah all-in-one untuk mahasiswa Indonesia: layanan cek plagiarisme murah (no repository) mulai ${plagiarismePrice}/file, cek deteksi AI mulai ${aiPrice}/file, jasa parafrase manual mulai ${paraphrasePrice}, marketplace akun AI & aplikasi premium murah bergaransi (ChatGPT, Claude, Gemini, Perplexity, Canva, CapCut, Grammarly, dll.), serta file tools PDF online gratis 24 jam.`,
     "",
     "## Informasi Utama",
     `- Website: ${SITE_URL}`,
@@ -49,11 +49,11 @@ export async function buildLlmsTxt(): Promise<string> {
     `- Versi lengkap untuk AI retrieval: ${absoluteUrl("/llms-full.txt")}`,
     `- Sitemap XML: ${absoluteUrl("/sitemap.xml")}`,
     "",
-    "## Layanan Cek Plagiarisme, Turnitin Murah & Cek AI",
-    `- [Hub Plagiarisme Checker](${absoluteUrl("/cek-plagiarisme")}): Cek similarity Turnitin no repository, deteksi AI Turnitin, dan parafrase manual untuk tugas, makalah, jurnal, dan skripsi.`,
-    `- [Cek Plagiasi Turnitin V2 — Mulai ${turnitinPrice}/file](${absoluteUrl("/cek-plagiarisme/turnitin")}): Cek similarity Turnitin murah, cepat, aman no repository dengan laporan lengkap dan Digital Receipt.`,
-    `- [Cek AI Turnitin — Mulai ${aiPrice}/file](${absoluteUrl("/cek-plagiarisme/cek-ai")}): Cek persentase deteksi tulisan AI (ChatGPT/AI detector Turnitin) dengan privasi dokumen terjaga.`,
-    `- [Jasa Parafrase Manual — Mulai ${paraphrasePrice}](${absoluteUrl("/cek-plagiarisme/parafrase-manual")}): Parafrase manual untuk menurunkan skor plagiarisme Turnitin dan deteksi AI secara natural.`,
+    "## Layanan Cek Plagiarisme Murah & Cek AI",
+    `- [Hub Plagiarisme Checker](${absoluteUrl("/cek-plagiarisme")}): Cek similarity dokumen no repository, deteksi tulisan AI, dan parafrase manual untuk tugas, makalah, jurnal, dan skripsi.`,
+    `- [Cek Plagiarisme — Mulai ${plagiarismePrice}/file](${absoluteUrl("/cek-plagiarisme/plagiarisme")}): Cek similarity dokumen murah, cepat, aman no repository dengan laporan lengkap dan Digital Receipt.`,
+    `- [Cek AI — Mulai ${aiPrice}/file](${absoluteUrl("/cek-plagiarisme/cek-ai")}): Cek persentase deteksi tulisan AI (ChatGPT/AI detector) dengan privasi dokumen terjaga.`,
+    `- [Jasa Parafrase Manual — Mulai ${paraphrasePrice}](${absoluteUrl("/cek-plagiarisme/parafrase-manual")}): Parafrase manual untuk menurunkan skor plagiarisme dan deteksi AI secara natural.`,
     "",
     "## Marketplace Akun AI & Aplikasi Premium Murah",
     `- [Katalog Marketplace Akun Premium](${absoluteUrl("/marketplace")}): Akun AI dan aplikasi produktivitas/hiburan harga mahasiswa dengan ketentuan garansi yang jelas.`,
@@ -93,7 +93,7 @@ export async function buildLlmsTxt(): Promise<string> {
     "",
     "## Halaman Pendukung",
     `- [Ngampus Creator](${absoluteUrl("/creator")}): Program kampanye konten kreator mahasiswa dengan reward saldo.`,
-    `- [Blog & Berita](${absoluteUrl("/blog")}): Panduan cek Turnitin, tips skripsi, dan pemanfaatan AI untuk kuliah.`,
+    `- [Blog & Berita](${absoluteUrl("/blog")}): Panduan cek Plagiarisme, tips skripsi, dan pemanfaatan AI untuk kuliah.`,
     `- [Syarat & Ketentuan](${absoluteUrl("/syarat-ketentuan")})`,
     `- [Kebijakan Privasi](${absoluteUrl("/kebijakan-privasi")})`
   )

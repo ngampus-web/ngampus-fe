@@ -260,7 +260,7 @@ export function ParaphraseCheckout({
     const found = await detectReportScore(next)
     if (current !== reportRequest.current[type]) return
     setDetecting((prev) => ({ ...prev, [type]: false }))
-    const label = type === "ai" ? "AI" : "Turnitin"
+    const label = type === "ai" ? "AI" : "Plagiarisme"
     if (!found) {
       setReportNotes((prev) => ({
         ...prev,
@@ -275,7 +275,7 @@ export function ParaphraseCheckout({
           new UserFacingError(
             found.kind === "ai"
               ? `File ini terbaca sebagai laporan AI, bukan laporan ${label}. Pilih file yang sesuai.`
-              : `File ini terbaca sebagai laporan Turnitin, bukan laporan ${label}. Pilih file yang sesuai.`
+              : `File ini terbaca sebagai laporan Plagiarisme, bukan laporan ${label}. Pilih file yang sesuai.`
           )
         )
       )
@@ -459,7 +459,7 @@ export function ParaphraseCheckout({
                   {reportTypes.map((type) => (
                     <FilePicker
                       key={type}
-                      label={`Laporan ${type === "ai" ? "AI" : "Turnitin"}`}
+                      label={`Laporan ${type === "ai" ? "AI" : "Plagiarisme"}`}
                       extension="pdf"
                       maxFileMb={rates.maxFileMb}
                       file={reports[type]}
@@ -515,12 +515,12 @@ export function ParaphraseCheckout({
                   {reportTypes.map((type) => (
                     <fieldset key={type}>
                       <legend className="mb-3 text-sm font-semibold">
-                        {type === "ai" ? "AI" : "Turnitin"}
+                        {type === "ai" ? "AI" : "Plagiarisme"}
                       </legend>
                       <div className="grid gap-4 sm:grid-cols-2">
                         <label className="space-y-2 text-sm">
                           <span>
-                            Skor awal {type === "ai" ? "AI" : "Turnitin"} (%)
+                            Skor awal {type === "ai" ? "AI" : "Plagiarisme"} (%)
                           </span>
                           <input
                             className={`${inputStyle} read-only:cursor-default read-only:bg-surface read-only:text-subtle`}
@@ -559,7 +559,7 @@ export function ParaphraseCheckout({
                         </label>
                         <label className="space-y-2 text-sm">
                           <span>
-                            Target {type === "ai" ? "AI" : "Turnitin"} (%)
+                            Target {type === "ai" ? "AI" : "Plagiarisme"} (%)
                           </span>
                           <input
                             className={inputStyle}

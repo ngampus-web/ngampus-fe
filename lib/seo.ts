@@ -7,17 +7,17 @@ export const SITE_URL = (
 export const SITE_NAME = "Ngampus.co.id"
 export const SITE_BRAND = "Ngampus"
 export const DEFAULT_OG_IMAGE =
-  "/images/plagiarism/banner-turnitin-770cddf96c.png"
+  "/images/plagiarism/banner-plagiarisme-770cddf96c.png"
 export const SITE_LOGO_IMAGE = "/images/logo-brand.png"
 
 export const CORE_SEO_KEYWORDS = [
-  "turnitin murah",
-  "cek turnitin murah",
-  "cek plagiarisme turnitin",
-  "turnitin no repository",
-  "cek similarity turnitin",
+  "plagiarisme murah",
+  "cek plagiarisme murah",
+  "cek plagiarisme",
+  "plagiarisme no repository",
+  "cek similarity plagiarisme",
   "cek ai murah",
-  "deteksi ai turnitin",
+  "deteksi tulisan ai",
   "jasa parafrase manual",
   "akun ai murah",
   "akun chatgpt murah",
@@ -32,16 +32,16 @@ export const CORE_SEO_KEYWORDS = [
 ]
 
 export const PLAGIARISM_SEO_KEYWORDS = [
-  "turnitin murah",
-  "cek turnitin murah",
-  "cek plagiasi turnitin",
-  "turnitin no repository",
+  "plagiarisme murah",
+  "cek plagiarisme murah",
+  "cek kemiripan dokumen",
+  "plagiarisme no repository",
   "cek similarity skripsi",
   "cek ai murah",
-  "deteksi ai turnitin",
+  "deteksi tulisan ai",
   "cek tulisan ai",
   "jasa parafrase manual",
-  "turunin turnitin murah",
+  "turunin plagiarisme murah",
 ]
 
 export const MARKETPLACE_SEO_KEYWORDS = [
@@ -70,7 +70,7 @@ export const FILE_TOOLS_SEO_KEYWORDS = [
 
 export const BLOG_SEO_KEYWORDS = [
   "tips mahasiswa",
-  "cara cek turnitin",
+  "cara cek plagiarisme",
   "cara menurunkan plagiarisme",
   "tips skripsi",
   "ai untuk tugas kuliah",
@@ -163,7 +163,7 @@ export function organizationJsonLd(
     alternateName: [SITE_BRAND, "Ngampus.id"],
     url: SITE_URL,
     description:
-      "Platform kebutuhan kuliah all-in-one untuk mahasiswa Indonesia: cek Turnitin murah no repository, cek deteksi AI, jasa parafrase manual, marketplace akun AI & aplikasi premium bergaransi, dan file tools PDF gratis.",
+      "Platform kebutuhan kuliah all-in-one untuk mahasiswa Indonesia: cek Plagiarisme murah no repository, cek deteksi AI, jasa parafrase manual, marketplace akun AI & aplikasi premium bergaransi, dan file tools PDF gratis.",
     logo: absoluteUrl(SITE_LOGO_IMAGE),
     email: contact?.email || "support@ngampus.co.id",
     ...(sameAs.length > 0 ? { sameAs } : {}),
@@ -181,8 +181,8 @@ export function organizationJsonLd(
       name: "Indonesia",
     },
     knowsAbout: [
-      "Cek Plagiarisme Turnitin No Repository",
-      "Deteksi Tulisan AI Turnitin",
+      "Cek plagiarisme No Repository",
+      "Deteksi Tulisan AI",
       "Jasa Parafrase Manual Skripsi dan Tugas",
       "Akun AI Premium Murah Mahasiswa (ChatGPT, Claude, Gemini, Perplexity)",
       "Akun Canva Pro dan Aplikasi Produktivitas Mahasiswa",
@@ -194,7 +194,7 @@ export function organizationJsonLd(
       itemListElement: [
         {
           "@type": "OfferCatalog",
-          name: "Plagiarisme Checker, Turnitin & Cek AI",
+          name: "Plagiarisme Checker & Cek AI",
           url: absoluteUrl("/cek-plagiarisme"),
         },
         {
@@ -229,7 +229,7 @@ export function websiteJsonLd() {
     alternateName: SITE_BRAND,
     url: SITE_URL,
     description:
-      "Cek Turnitin murah no repository, cek AI, jasa parafrase manual, akun AI premium mahasiswa, dan file tools PDF gratis di Indonesia.",
+      "Cek Plagiarisme murah no repository, cek AI, jasa parafrase manual, akun AI premium mahasiswa, dan file tools PDF gratis di Indonesia.",
     inLanguage: "id-ID",
     publisher: { "@id": ORG_ID },
   }

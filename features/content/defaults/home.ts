@@ -24,7 +24,7 @@ export const homeDefault = {
       {
         title: "Plagiarisme Checker",
         description:
-          "Cek Turnitin dan AI, atau gunakan jasa parafrase untuk membantu menyempurnakan tulisanmu.",
+          "Cek Plagiarisme dan AI, atau gunakan jasa parafrase untuk membantu menyempurnakan tulisanmu.",
         href: "/cek-plagiarisme",
         cta: "Cek Sekarang",
       },

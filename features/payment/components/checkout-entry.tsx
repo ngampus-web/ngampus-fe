@@ -8,7 +8,7 @@ import { previewGateway } from "../services/preview-gateway"
 /**
  * Login is optional: guests check out too and open the order with its token.
  * Marketplace, paraphrase and Cek AI orders are created on the API (priced on
- * the server), including Turnitin.
+ * the server), including Plagiarisme.
  */
 export function useCheckoutPayment() {
   const router = useRouter()
@@ -19,7 +19,7 @@ export function useCheckoutPayment() {
         : draft.details.kind === "paraphrase" && draft.details.sourceFileId
           ? await apiGateway.createParaphraseOrder(draft)
           : draft.details.kind === "document" && draft.details.fileId
-            ? draft.details.slug === "turnitin"
+            ? ["plagiarisme", "turnitin"].includes(draft.details.slug)
               ? await apiGateway.createTurnitinOrder(draft)
               : await apiGateway.createAiCheckOrder(draft)
             : await previewGateway.createOrder(draft)

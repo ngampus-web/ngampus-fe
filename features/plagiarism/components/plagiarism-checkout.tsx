@@ -11,7 +11,7 @@ import {
   aiCheckNoticeTitle,
   plagiarismCheckout,
   plagiarismFilters,
-  turnitinNoticeTitle,
+  plagiarismNoticeTitle,
   type PlagiarismService,
 } from "@/features/plagiarism/data/plagiarism"
 import {
@@ -79,7 +79,7 @@ export function PlagiarismCheckout({
   onCheckout: (draft: OrderDraft) => Promise<void>
 }) {
   const aiPricing = config.aiCheck
-  const turnitin = config.turnitin
+  const plagiarisme = config.turnitin
   const uploadId = useId()
   const formId = useId()
   const inFlight = useRef(false)
@@ -87,7 +87,8 @@ export function PlagiarismCheckout({
   const [busy, setBusy] = useState(false)
   const [payError, setPayError] = useState("")
   const isAi = service.slug === "cek-ai"
-  const maxWords = service.slug === "turnitin" ? turnitin.maxWords : Infinity
+  const maxWords =
+    service.slug === "plagiarisme" ? plagiarisme.maxWords : Infinity
   // Uploaded once per picked file, so a retried checkout reuses it; guests
   // keep the upload token that proves the file.
   const uploaded = useRef(new WeakMap<File, string>())
@@ -200,7 +201,11 @@ export function PlagiarismCheckout({
       return
     }
     const slug = service.slug
-    if (slug !== "turnitin" && slug !== "cek-ai" && slug !== "parafrase-manual")
+    if (
+      slug !== "plagiarisme" &&
+      slug !== "cek-ai" &&
+      slug !== "parafrase-manual"
+    )
       return
     if (
       service.filters &&
@@ -277,14 +282,14 @@ export function PlagiarismCheckout({
     isAi && wordCount ? aiLimitError(aiPricing, wordCount, charCount) : null
   const quote =
     isAi && wordCount && !limitError ? quoteAiCheck(aiPricing, wordCount) : null
-  const price = isAi ? (quote?.total ?? null) : turnitin.startingPrice
+  const price = isAi ? (quote?.total ?? null) : plagiarisme.startingPrice
   // A promo quote is tied to the file it priced; another file needs a new one.
   const activePromo = promo && promo.file === file ? promo : null
   // A free code covers everything: the server pays the order on the spot.
   const isFree = !!activePromo && activePromo.total === 0
   const notice =
-    service.slug === "turnitin"
-      ? { title: turnitinNoticeTitle, body: turnitinNoticeBody(turnitin) }
+    service.slug === "plagiarisme"
+      ? { title: plagiarismNoticeTitle, body: turnitinNoticeBody(plagiarisme) }
       : service.slug === "cek-ai"
         ? { title: aiCheckNoticeTitle, body: aiCheckNoticeBody(aiPricing) }
         : null
@@ -301,7 +306,7 @@ export function PlagiarismCheckout({
       <section className="mx-auto grid w-full max-w-[1100px] items-start gap-6 px-5 py-12 md:px-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.85fr)] lg:py-16">
         <div className="flex flex-col gap-2 lg:col-span-2">
           <h1 className="text-[28px] leading-tight font-medium tracking-[-0.02em] md:text-[36px]">
-            {service.slug === "turnitin" ? "Cek Plagiarisme" : service.title}
+            {service.slug === "plagiarisme" ? "Cek Plagiarisme" : service.title}
           </h1>
           <p className="max-w-[640px] text-sm leading-6 tracking-[-0.02em] text-subtle md:text-base">
             {service.description}
@@ -481,7 +486,7 @@ export function PlagiarismCheckout({
                 const request = wordRequest.current + 1
                 wordRequest.current = request
                 setPayError("")
-                const maxMb = isAi ? aiPricing.maxSizeMb : turnitin.maxSizeMb
+                const maxMb = isAi ? aiPricing.maxSizeMb : plagiarisme.maxSizeMb
                 if (
                   next &&
                   (!(isAi
@@ -495,7 +500,7 @@ export function PlagiarismCheckout({
                   setPayError(
                     isAi
                       ? `Gunakan file PDF, DOCX, DOC, atau TXT yang tidak kosong dengan ukuran maksimal ${aiPricing.maxSizeMb} MB.`
-                      : `Gunakan PDF yang tidak kosong dengan ukuran maksimal ${turnitin.maxSizeMb} MB.`
+                      : `Gunakan PDF yang tidak kosong dengan ukuran maksimal ${plagiarisme.maxSizeMb} MB.`
                   )
                   event.target.value = ""
                   return
@@ -573,13 +578,15 @@ export function PlagiarismCheckout({
               <div className="flex items-center justify-between">
                 <dt>Subtotal</dt>
                 <dd>
-                  {rupiah(activePromo?.subtotal ?? turnitin.startingPrice)}
+                  {rupiah(activePromo?.subtotal ?? plagiarisme.startingPrice)}
                 </dd>
               </div>
               <PromoRows promo={activePromo} />
               <div className="flex items-center justify-between font-semibold">
                 <dt>Total Pembayaran</dt>
-                <dd>{rupiah(activePromo?.total ?? turnitin.startingPrice)}</dd>
+                <dd>
+                  {rupiah(activePromo?.total ?? plagiarisme.startingPrice)}
+                </dd>
               </div>
             </dl>
           )}

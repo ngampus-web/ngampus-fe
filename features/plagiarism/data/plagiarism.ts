@@ -1,11 +1,11 @@
 import type { PromoSlide } from "../../../components/shared/promo-slides"
-export const turnitinDescription =
-  "Dokumenmu diperiksa dengan alternatif Turnitin menggunakan sistem Ngampus Similarity Checker dengan praktis dan terjangkau"
+export const plagiarismDescription =
+  "Cek kemiripan dokumenmu dengan Ngampus Similarity Checker untuk pengecekan plagiarisme. Praktis dan terjangkau! Cek dulu sebelum submit tugas ke kampus, biar lebih siap!"
 
 export const plagiarismHub = {
   title: ["Cek tulisanmu", "sebelum dikumpulin"],
   description:
-    "Cek similarity Turnitin, deteksi tulisan AI, atau parafrase manual. Bayar per file.",
+    "Cek similarity dokumen, deteksi tulisan AI, atau parafrase manual. Bayar per file.",
 }
 
 export type PlagiarismService = {
@@ -19,9 +19,9 @@ export type PlagiarismService = {
 
 export const plagiarismServices: PlagiarismService[] = [
   {
-    slug: "turnitin",
-    title: "Cek Plagiasi Turnitin V2",
-    description: turnitinDescription,
+    slug: "plagiarisme",
+    title: "Cek Plagiarisme",
+    description: plagiarismDescription,
     price: 7000,
     summary:
       "Cek similarity satu dokumen. Laporan dan Digital Receipt tersedia di detail pesanan.",
@@ -40,7 +40,7 @@ export const plagiarismServices: PlagiarismService[] = [
     slug: "parafrase-manual",
     title: "Parafrase Manual",
     description:
-      "Tulisan terasa terlalu mirip? Bantu rapikan dan parafrase tugasmu secara manual untuk kebutuhan AI maupun Turnitin",
+      "Tulisan terasa terlalu mirip? Bantu rapikan dan parafrase tugasmu secara manual untuk kebutuhan AI maupun Plagiarisme",
     price: 25000,
     summary: "Parafrase manual satu dokumen. Hasil masuk ke WhatsApp.",
     filters: false,
@@ -89,7 +89,7 @@ export function formatStartPrice(price: number) {
   return `Start Rp ${price.toLocaleString("id-ID")}/file`
 }
 
-export const turnitinNoticeTitle = "Ketentuan Similarity Check"
+export const plagiarismNoticeTitle = "Ketentuan Similarity Check"
 export const aiCheckNoticeTitle = "Ketentuan Cek AI"
 
 export const plagiarismCheckout = {
@@ -135,10 +135,10 @@ export function fallbackPlagiarismSlides(
       alt: `Jasa parafrase bergaransi dan cepat, mulai dari ${rp(prices["parafrase-manual"])} per file`,
     },
     {
-      image: "/images/plagiarism/banner-turnitin-770cddf96c.png",
-      href: "/cek-plagiarisme/turnitin",
-      label: "Turnitin",
-      alt: `Cek persentase plagiarisme murah, mulai dari ${rp(prices.turnitin)} per file`,
+      image: "/images/plagiarism/banner-plagiarisme-770cddf96c.png",
+      href: "/cek-plagiarisme/plagiarisme",
+      label: "Plagiarisme",
+      alt: `Cek persentase plagiarisme murah, mulai dari ${rp(prices.plagiarisme)} per file`,
     },
     {
       image: "/images/plagiarism/banner-ai-fc01e12299.png",

@@ -9,9 +9,9 @@ import {
   buildTwitterCard,
 } from "@/lib/seo"
 
-const BLOG_TITLE = "Blog & Tips Kuliah — Turnitin, AI & Skripsi"
+const BLOG_TITLE = "Blog & Tips Kuliah — Plagiarisme, AI & Skripsi"
 const BLOG_DESCRIPTION =
-  "Tips kuliah, panduan cek plagiarisme Turnitin, pemanfaatan AI untuk tugas, dan tutorial akademik terbaru dari Tim Ngampus.co.id."
+  "Tips kuliah, panduan cek plagiarisme Plagiarisme, pemanfaatan AI untuk tugas, dan tutorial akademik terbaru dari Tim Ngampus.co.id."
 
 export const metadata: Metadata = {
   title: BLOG_TITLE,

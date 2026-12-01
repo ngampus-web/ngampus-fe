@@ -36,44 +36,44 @@ const SERVICE_SEO: Record<
     image: string
   }
 > = {
-  turnitin: {
+  plagiarisme: {
     title: (priceText) =>
-      `Cek Turnitin Murah Mulai ${priceText}/File (No Repository)`,
+      `Cek Plagiarisme Murah Mulai ${priceText}/File (No Repository)`,
     description: (priceText) =>
-      `Cek plagiasi dan similarity Turnitin V2 murah mulai ${priceText}/file, proses cepat, aman no repository, lengkap dengan laporan & Digital Receipt 24 jam di Ngampus.co.id.`,
+      `Cek plagiarisme dan similarity dokumen murah mulai ${priceText}/file, proses cepat, aman no repository, lengkap dengan laporan & Digital Receipt 24 jam di Ngampus.co.id.`,
     keywords: [
-      "turnitin murah",
-      "cek turnitin murah",
-      "cek plagiasi turnitin",
-      "turnitin no repository",
+      "plagiarisme murah",
+      "cek plagiarisme murah",
+      "cek kemiripan dokumen",
+      "plagiarisme no repository",
       "cek similarity skripsi",
       "cek plagiarisme murah",
     ],
-    image: "/images/plagiarism/banner-turnitin-770cddf96c.png",
+    image: "/images/plagiarism/banner-plagiarisme-770cddf96c.png",
   },
   "cek-ai": {
     title: (priceText) =>
-      `Cek AI Murah Mulai ${priceText}/File — Deteksi Tulisan AI Turnitin`,
+      `Cek AI Murah Mulai ${priceText}/File — Deteksi Tulisan AI`,
     description: (priceText) =>
-      `Cek persentase deteksi AI (ChatGPT & AI Detector Turnitin) murah mulai ${priceText}/file, cepat, akurat, dan privasi dokumen terjaga 24 jam di Ngampus.co.id.`,
+      `Cek persentase deteksi AI (ChatGPT & AI Detector) murah mulai ${priceText}/file, cepat, akurat, dan privasi dokumen terjaga 24 jam di Ngampus.co.id.`,
     keywords: [
       "cek ai murah",
-      "deteksi ai turnitin",
+      "deteksi tulisan ai",
       "cek tulisan ai",
       "cek persentase ai",
-      "ai detector turnitin murah",
+      "ai detector murah",
     ],
     image: "/images/plagiarism/banner-ai-fc01e12299.png",
   },
   "parafrase-manual": {
     title: (priceText) =>
-      `Jasa Parafrase Manual Murah Mulai ${priceText} — Turunin Turnitin & AI`,
+      `Jasa Parafrase Manual Murah Mulai ${priceText} — Turunin Plagiarisme & AI`,
     description: (priceText) =>
-      `Jasa parafrase manual mulai ${priceText} untuk menurunkan skor plagiasi Turnitin dan deteksi AI pada tugas, makalah, dan skripsi secara rapi dan natural di Ngampus.co.id.`,
+      `Jasa parafrase manual mulai ${priceText} untuk menurunkan skor plagiarisme dan deteksi AI pada tugas, makalah, dan skripsi secara rapi dan natural di Ngampus.co.id.`,
     keywords: [
       "jasa parafrase manual",
       "jasa parafrase murah",
-      "turunin turnitin murah",
+      "turunin plagiarisme murah",
       "jasa parafrase skripsi",
       "turunkan skor ai",
     ],

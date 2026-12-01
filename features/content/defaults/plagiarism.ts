@@ -1,14 +1,14 @@
-import { turnitinDescription } from "../../plagiarism/data/plagiarism"
+import { plagiarismDescription } from "../../plagiarism/data/plagiarism"
 
 export const plagiarismDefault = {
   title: "Cek tulisanmu sebelum dikumpulin",
   description:
-    "Cek similarity Turnitin, deteksi tulisan AI, atau parafrase manual. Bayar per file.",
+    "Cek similarity dokumen, deteksi tulisan AI, atau parafrase manual. Bayar per file.",
   services: [
     {
-      slug: "turnitin",
+      slug: "plagiarisme",
       title: "Cek Plagiasi",
-      description: turnitinDescription,
+      description: plagiarismDescription,
       cta: "Klik di sini",
     },
     {
@@ -22,7 +22,7 @@ export const plagiarismDefault = {
       slug: "parafrase-manual",
       title: "Parafrase Manual",
       description:
-        "Tulisan terasa terlalu mirip? Bantu rapikan dan parafrase tugasmu secara manual untuk kebutuhan AI maupun Turnitin",
+        "Tulisan terasa terlalu mirip? Bantu rapikan dan parafrase tugasmu secara manual untuk kebutuhan AI maupun Plagiarisme",
       cta: "Klik di sini",
     },
   ],
@@ -61,9 +61,9 @@ export const plagiarismDefault = {
     },
   ],
   seo: {
-    title: "Cek Turnitin Murah, Cek AI & Jasa Parafrase Manual",
+    title: "Cek Plagiarisme Murah, Cek AI & Jasa Parafrase Manual",
     description:
-      "Cek plagiasi Turnitin murah no repository mulai Rp 7.000/file, deteksi AI mulai Rp 6.000/file, dan jasa parafrase manual 24 jam di Ngampus.co.id.",
+      "Cek plagiarisme murah no repository mulai Rp 7.000/file, deteksi AI mulai Rp 6.000/file, dan jasa parafrase manual 24 jam di Ngampus.co.id.",
     imageFileId: null as string | null,
   },
 }

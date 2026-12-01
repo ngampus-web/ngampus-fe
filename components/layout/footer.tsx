@@ -112,7 +112,10 @@ export function Footer({ content }: { content: GlobalContent }) {
             <Logo className="h-12" />
             <div className="flex flex-col gap-4">
               <p className="tracking-[-0.02em] text-black">
-                {footer.description}
+                {footer.description.replace(
+                  /\b(?:plagiasi\s+)?(?:turnitin|plagiarisme)\b/gi,
+                  "similarity"
+                )}
               </p>
             </div>
           </div>

@@ -29,6 +29,7 @@ export const PLAGIARISM_FEATURES: FeatureKey[] = [
 
 /** Service page slug under /cek-plagiarisme → its switch. */
 export const PLAGIARISM_SLUG_FEATURE: Record<string, FeatureKey> = {
+  plagiarisme: "turnitin",
   turnitin: "turnitin",
   "cek-ai": "ai_check",
   "parafrase-manual": "paraphrase",
