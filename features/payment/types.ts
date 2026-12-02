@@ -70,6 +70,7 @@ export type PaymentOrder = OrderDraft & {
   createdAt: string
   expiresAt: string
   status: PaymentStatus
+  paymentConfirmed?: boolean
   updatedAt: string
 }
 

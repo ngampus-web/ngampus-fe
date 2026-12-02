@@ -101,6 +101,11 @@ function fromApi(o: OrderDetail): PaymentOrder {
     phone: o.whatsapp,
     amount: o.total,
     status: o.status === "refunded" ? "completed" : o.status,
+    paymentConfirmed:
+      !!o.paidAt &&
+      (o.status === "processing" ||
+        o.status === "completed" ||
+        o.status === "failed"),
     createdAt: o.createdAt,
     expiresAt: o.expiresAt,
     updatedAt: o.completedAt ?? o.paidAt ?? o.createdAt,

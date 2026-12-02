@@ -19,6 +19,7 @@ import {
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
+import { Dialog } from "radix-ui"
 import { Button } from "@/components/ui/button"
 import { Turnstile } from "@/features/auth/components/turnstile"
 import { useGuestTurnstile } from "@/features/auth/hooks/use-guest-turnstile"
@@ -66,15 +67,24 @@ export function PaymentFlow({
   } = usePaymentOrder(orderId, { pollMs: gateway ? 5_000 : 15_000 })
   const router = useRouter()
   const captcha = useGuestTurnstile()
-  // Leave the QR page once the order is no longer awaiting payment.
+  const showInvoice =
+    gateway &&
+    (order?.mode === "live"
+      ? order.paymentConfirmed
+      : order?.status === "processing" || order?.status === "completed")
+  // Keep the invoice visible until the buyer continues to the order page.
   const leaveQr =
-    gateway && order?.mode === "live" && order.status !== "pending"
+    gateway &&
+    order?.mode === "live" &&
+    order.status !== "pending" &&
+    !showInvoice
   useEffect(() => {
     if (leaveQr) router.replace(`/pembayaran/${orderId}`)
   }, [leaveQr, router, orderId])
   const [now, setNow] = useState(() => Date.now())
   const [error, setError] = useState("")
   const [copied, setCopied] = useState(false)
+  const [copyError, setCopyError] = useState("")
   const [busy, setBusy] = useState(false)
   const [resent, setResent] = useState(false)
   const [cooldownUntil, setCooldownUntil] = useState(0)
@@ -117,6 +127,7 @@ export function PaymentFlow({
     )
 
   const live = order.mode === "live"
+  const invoiceNumber = order.id
   const details = order.details
   const isMarket = details.kind === "marketplace"
   const status = effectiveStatus(order, now)
@@ -242,21 +253,24 @@ export function PaymentFlow({
     setError("")
     try {
       simulateStatus(orderId, next)
-      if (gateway) router.replace(`/pembayaran/${orderId}`)
+      if (gateway && next !== "processing")
+        router.replace(`/pembayaran/${orderId}`)
     } catch (e) {
       setError(notify.error(e, "Status tidak dapat diperbarui."))
     }
   }
   async function copyId() {
+    setCopyError("")
     try {
-      await navigator.clipboard.writeText(orderId)
+      await navigator.clipboard.writeText(invoiceNumber)
       setCopied(true)
       notify.success("Nomor invoice disalin.")
     } catch {
-      setError(
+      setCopied(false)
+      setCopyError(
         notify.error(
           new UserFacingError(
-            "Tidak dapat menyalin otomatis. Pilih dan salin ID pesanan secara manual."
+            "Salin otomatis gagal. Kamu bisa memilih dan menyalin nomor invoice secara manual."
           )
         )
       )
@@ -265,6 +279,63 @@ export function PaymentFlow({
 
   return (
     <section className="mx-auto w-full max-w-[1060px] px-5 py-10 md:px-10 lg:py-14">
+      {showInvoice && (
+        <Dialog.Root
+          open
+          onOpenChange={(open) => {
+            if (!open) router.replace(`/pembayaran/${orderId}`)
+          }}
+        >
+          <Dialog.Portal>
+            <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/55" />
+            <Dialog.Content className="fixed top-1/2 left-1/2 z-[81] max-h-[90dvh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border border-line bg-white p-6 shadow-xl sm:p-8">
+              <Dialog.Title className="flex items-start gap-2.5 text-xl font-semibold tracking-tight">
+                <CheckCircle2
+                  aria-hidden="true"
+                  className="mt-0.5 size-6 shrink-0 text-emerald-700"
+                />
+                Pembayaran QRIS terkonfirmasi
+              </Dialog.Title>
+              <Dialog.Description className="mt-2 text-sm leading-6 text-subtle">
+                Simpan nomor invoice ini untuk membuka status pesananmu kapan
+                saja.
+              </Dialog.Description>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4">
+                <div className="min-w-0">
+                  <p className="text-xs text-subtle">Nomor invoice</p>
+                  <p className="mt-1 font-mono text-sm font-semibold break-all select-all">
+                    {invoiceNumber}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="pill"
+                  onClick={copyId}
+                >
+                  {copied ? <Check /> : <Copy />}
+                  {copied ? "Tersalin" : "Salin nomor"}
+                </Button>
+              </div>
+              {copied && (
+                <p role="status" className="sr-only">
+                  Nomor invoice disalin.
+                </p>
+              )}
+              {copyError && (
+                <p role="alert" className="mt-2 text-sm text-red-600">
+                  {copyError}
+                </p>
+              )}
+              <Dialog.Close asChild>
+                <Button size="pill" className="mt-6 w-full">
+                  Lihat status pesanan <ArrowRight />
+                </Button>
+              </Dialog.Close>
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
+      )}
       {loadError && (
         <RequestNotice
           message={loadError}
@@ -348,6 +419,11 @@ export function PaymentFlow({
                 </span>
               )}
             </p>
+            {copyError && !showInvoice && (
+              <p role="alert" className="mt-2 text-sm text-red-600">
+                {copyError}
+              </p>
+            )}
           </header>
           {!(gateway && status === "pending") && (
             <div className="border-b border-line px-4 py-6 md:px-7">
