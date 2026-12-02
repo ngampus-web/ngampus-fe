@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
@@ -13,8 +14,8 @@ export function AnnouncementBar({
   const url = announcement.url
   return (
     <div className="flex justify-center px-5 py-3 sm:px-8">
-      <div className="flex min-h-13 max-w-[52rem] flex-col items-center gap-2 rounded-[2rem] border border-line bg-white p-3 text-center text-plum-900 sm:flex-row sm:gap-4 sm:rounded-full sm:py-[7px]">
-        <p className="flex items-center gap-2 text-left text-sm leading-snug tracking-[-0.02em]">
+      <div className="flex min-h-13 max-w-[52rem] items-center gap-3 rounded-[2rem] border border-line bg-white p-3 text-plum-900 sm:gap-4 sm:rounded-full sm:py-[7px]">
+        <p className="flex min-w-0 flex-1 items-center gap-2 text-left text-sm leading-snug tracking-[-0.02em]">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -35,9 +36,19 @@ export function AnnouncementBar({
           <span>{announcement.text}</span>
         </p>
         {url && (
-          <Button asChild size="pill" className="h-9 text-sm">
-            <Link href={url} target="_blank" rel="noreferrer">
-              Gabung Sekarang
+          <Button
+            asChild
+            size="icon"
+            className="size-9 rounded-full text-white md:w-auto md:px-4"
+          >
+            <Link
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Gabung Saluran WhatsApp Ngampus"
+            >
+              <ArrowRight className="size-5 md:hidden" aria-hidden />
+              <span className="hidden md:inline">Gabung Sekarang</span>
             </Link>
           </Button>
         )}
