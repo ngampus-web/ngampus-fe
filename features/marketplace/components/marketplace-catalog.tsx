@@ -149,30 +149,34 @@ export function MarketplaceCatalog({
         )}
       </section>
       <section className="mx-auto flex w-full max-w-[1120px] flex-col gap-8 px-5 pb-16 md:px-10 lg:pb-20">
-        <h2 className="text-[32px] leading-[1.2] font-medium tracking-[-0.02em]">
-          {content.stepsTitle}
-        </h2>
-        <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {marketplaceOrderSteps.map((step, index) => (
-            <li
-              key={step.title}
-              className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-5"
-            >
-              <span className="flex size-8 items-center justify-center rounded-full bg-primary text-sm font-medium text-white">
-                {index + 1}
-              </span>
-              <h3 className="text-base font-semibold tracking-[-0.02em]">
-                {step.title}
-              </h3>
-              <p className="text-sm leading-6 tracking-[-0.02em] text-black/70">
-                {step.body}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <div className="flex flex-col gap-7 rounded-[28px] bg-surface-lilac px-4 py-10 text-plum-900 sm:gap-9 sm:px-8 sm:py-12">
+          <h2 className="text-center text-[32px] leading-[1.2] font-medium tracking-[-0.02em]">
+            {content.stepsTitle}
+          </h2>
+          <ol className="grid gap-4 md:grid-cols-2">
+            {marketplaceOrderSteps.map((step, index) => (
+              <li
+                key={step.title}
+                className="flex items-center gap-4 rounded-2xl border border-plum-900/5 bg-white p-4 sm:gap-5 sm:p-5 lg:p-6"
+              >
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-semibold text-white sm:size-12">
+                  {index + 1}
+                </span>
+                <div className="flex min-w-0 flex-col gap-1">
+                  <h3 className="text-lg leading-snug font-semibold tracking-[-0.02em] lg:text-xl">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-plum-700 lg:text-base">
+                    {step.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
       <section className="mx-auto flex w-full max-w-[1120px] flex-col gap-8 px-5 pb-16 md:px-10 lg:pb-20">
-        <h2 className="text-[32px] leading-[1.2] font-medium tracking-[-0.02em]">
+        <h2 className="text-center text-[32px] leading-[1.2] font-medium tracking-[-0.02em]">
           {content.benefitsTitle}
         </h2>
         <ul className="grid gap-4 md:grid-cols-3">
