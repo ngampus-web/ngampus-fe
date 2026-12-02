@@ -60,15 +60,15 @@ export const creatorDefault = {
   fees: [
     {
       name: "Instagram",
-      text: "Mencapai 3.000 views → Rp10.000\nMencapai 15.000 views → Rp50.000\nMencapai 100.000 views → Rp150.000",
+      text: "Mencapai 3.000 views → Rp10.000\nMencapai 15.000 views → Rp50.000\nMencapai 150.000 views → Rp150.000",
     },
     {
       name: "TikTok",
-      text: "Mencapai 3.000 views → Rp10.000\nMencapai 15.000 views → Rp50.000\nMencapai 100.000 views → Rp150.000",
+      text: "Mencapai 3.000 views → Rp10.000\nMencapai 15.000 views → Rp50.000\nMencapai 150.000 views → Rp150.000",
     },
     {
       name: "X / Thread",
-      text: "Mencapai 3.000 impressions → Rp10.000\nMencapai 15.000 impressions → Rp50.000\nMencapai 100.000 impressions → Rp150.000",
+      text: "Mencapai 3.000 impressions → Rp10.000\nMencapai 15.000 impressions → Rp50.000\nMencapai 150.000 impressions → Rp150.000",
     },
   ],
   feeNote:

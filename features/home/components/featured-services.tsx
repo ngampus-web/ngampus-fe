@@ -69,7 +69,7 @@ export async function FeaturedServices({
                   <h3 className="text-[22px] leading-7 font-semibold tracking-[-0.02em]">
                     {isPlagiarism ? actionLabel : service.title}
                   </h3>
-                  <p className="leading-6 tracking-[-0.02em] text-black/70">
+                  <p className="leading-6 tracking-[-0.02em] text-subtle">
                     {service.description}
                   </p>
                 </div>

@@ -2,7 +2,16 @@
 import { notify } from "@/lib/toast"
 import { RequestError, UserFacingError } from "@/lib/errors"
 
-import { FileText, Info, Phone } from "lucide-react"
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  FileText,
+  Info,
+  Loader2,
+  Phone,
+  Upload,
+} from "lucide-react"
 import { useId, useRef, useState } from "react"
 
 import { Breadcrumb } from "@/components/layout/breadcrumb"
@@ -81,6 +90,7 @@ export function PlagiarismCheckout({
   const aiPricing = config.aiCheck
   const plagiarisme = config.turnitin
   const uploadId = useId()
+  const fileInput = useRef<HTMLInputElement>(null)
   const formId = useId()
   const inFlight = useRef(false)
   const captcha = useGuestTurnstile()
@@ -303,9 +313,12 @@ export function PlagiarismCheckout({
           { label: service.title },
         ]}
       />
-      <section className="mx-auto grid w-full max-w-[1100px] items-start gap-6 px-5 py-12 md:px-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.85fr)] lg:py-16">
-        <div className="flex flex-col gap-2 lg:col-span-2">
-          <h1 className="text-[28px] leading-tight font-medium tracking-[-0.02em] md:text-[36px]">
+      <section className="mx-auto grid w-full max-w-[1180px] items-start gap-6 px-5 py-8 md:px-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8 lg:py-12">
+        <div className="flex flex-col gap-3 lg:col-span-2 lg:mb-2">
+          <span className="flex items-center gap-2 text-xs font-semibold tracking-widest text-primary">
+            <FileText className="size-4" aria-hidden /> CEK DOKUMEN
+          </span>
+          <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.035em] text-plum-900 md:text-[36px]">
             {service.slug === "plagiarisme" ? "Cek Plagiarisme" : service.title}
           </h1>
           <p className="max-w-[640px] text-sm leading-6 tracking-[-0.02em] text-subtle md:text-base">
@@ -313,174 +326,78 @@ export function PlagiarismCheckout({
           </p>
         </div>
         <form
-          className="flex flex-col gap-6 rounded-2xl border border-line p-5 md:p-6"
+          className="flex min-w-0 flex-col gap-5"
           id={formId}
           onSubmit={(event) => {
             event.preventDefault()
             void checkout()
           }}
         >
-          {notice && (
-            <div className="flex gap-3 rounded-xl bg-sky-50 px-4 py-3 text-sky-800">
-              <Info className="mt-0.5 size-5 shrink-0" aria-hidden />
-              <div className="flex flex-col gap-1">
-                <p className="text-sm font-semibold tracking-[-0.02em]">
-                  {notice.title}
-                </p>
-                <p className="text-sm leading-6 tracking-[-0.02em]">
-                  {notice.body}
-                </p>
-              </div>
-            </div>
-          )}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="flex flex-col gap-2 text-sm font-medium tracking-[-0.02em]">
-              No. WhatsApp
-              <span className="relative">
-                <Phone
-                  className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-subtle"
-                  aria-hidden
-                />
-                <input
-                  type="tel"
-                  required
-                  name="phone"
-                  value={phone}
-                  onChange={(event) => setPhone(event.target.value)}
-                  placeholder="Nomor WhatsApp"
-                  autoComplete="tel"
-                  className="h-12 w-full rounded-full border border-line bg-white pr-4 pl-11 text-sm tracking-[-0.02em] outline-none placeholder:text-subtle focus-visible:border-primary"
-                />
-              </span>
-            </label>
-            <PromoField
-              value={promoInput}
-              onChange={(v) => {
-                setPromoInput(v)
-                setPromoError("")
-              }}
-              applied={activePromo}
-              error={
-                promoError ||
-                (promo && !activePromo
-                  ? "Dokumen berubah. Klik Gunakan lagi untuk menerapkan kode promo."
-                  : "")
-              }
-              busy={promoBusy}
-              onApply={() => void applyPromo()}
-              onRemove={removePromo}
+          <section
+            aria-label="Unggah dokumen"
+            className="flex min-w-0 flex-col gap-5 rounded-2xl border border-line bg-white p-5 sm:p-6"
+          >
+            <FormStep
+              number={1}
+              title="Unggah dokumenmu"
+              description="Pilih file yang ingin kamu periksa."
             />
-          </div>
-
-          {service.filters && (
-            <fieldset className="flex flex-col gap-3">
-              <legend className="mb-3 text-sm font-medium tracking-[-0.02em]">
-                Filter
-              </legend>
-              <div className="grid gap-3 sm:grid-cols-3">
-                {plagiarismFilters.map((filter) => {
-                  const isChecked = checked[filter.id]
-                  return (
-                    <label
-                      key={filter.id}
-                      className="flex cursor-pointer gap-2.5 rounded-xl border border-line p-3"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={isChecked}
-                        onChange={() =>
-                          setChecked((current) => ({
-                            ...current,
-                            [filter.id]: !current[filter.id],
-                          }))
-                        }
-                        className="mt-0.5 size-4 shrink-0 accent-primary"
-                      />
-                      <span className="flex flex-col gap-0.5">
-                        <span className="text-sm font-semibold tracking-[-0.02em]">
-                          {filter.title}
-                        </span>
-                        <span className="text-xs leading-4 tracking-[-0.02em] text-subtle">
-                          {filter.description}
-                        </span>
-                      </span>
-                    </label>
-                  )
-                })}
-              </div>
-              {checked["exclude-matches"] && (
-                <div className="flex flex-col gap-3 rounded-xl border border-line p-4">
-                  <div className="flex flex-col gap-0.5">
-                    <p className="text-sm font-semibold tracking-[-0.02em]">
-                      Kecualikan Sumber yang Kurang Dari
-                    </p>
-                    <p className="text-xs leading-4 tracking-[-0.02em] text-subtle">
-                      Abaikan kecocokan di bawah batas minimum
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <input
-                      type="number"
-                      min={1}
-                      max={60000}
-                      step={1}
-                      inputMode="numeric"
-                      value={excludeAmount}
-                      onChange={(event) => setExcludeAmount(event.target.value)}
-                      aria-label="Batas minimum"
-                      className="h-12 w-20 rounded-xl border border-line text-center text-base tracking-[-0.02em] outline-none focus-visible:border-primary"
-                    />
-                    <span className="text-sm">Kata</span>
-                  </div>
-                </div>
-              )}
-            </fieldset>
-          )}
-
-          <div className="flex flex-col gap-3">
-            <p className="text-sm font-medium tracking-[-0.02em]">
-              Upload Dokumen
-            </p>
-            <label
-              htmlFor={uploadId}
-              className="flex min-h-52 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl bg-surface px-6 py-8 text-center"
+            <div
+              className={`flex min-h-56 min-w-0 flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed px-4 py-7 text-center transition-colors ${file ? "border-primary/40 bg-primary/5" : "border-line bg-surface/60"}`}
             >
-              <span className="flex size-12 items-center justify-center rounded-xl bg-white">
-                <FileText className="size-5" aria-hidden />
+              <span className="relative flex size-14 items-center justify-center rounded-2xl bg-white text-primary shadow-sm">
+                {wordCount === undefined ? (
+                  <Loader2 className="size-6 animate-spin" aria-hidden />
+                ) : file ? (
+                  <FileText className="size-6" aria-hidden />
+                ) : (
+                  <Upload className="size-6" aria-hidden />
+                )}
+                {file && wordCount !== undefined && !payError && (
+                  <span className="absolute -right-1 -bottom-1 flex size-5 items-center justify-center rounded-full bg-emerald-600 text-white">
+                    <Check className="size-3" aria-hidden />
+                  </span>
+                )}
               </span>
-              <span className="flex flex-col gap-1">
-                <span className="text-base font-semibold tracking-[-0.02em]">
-                  {plagiarismCheckout.uploadTitle}
-                </span>
-                <span className="text-sm tracking-[-0.02em] text-subtle">
+              <div className="w-full min-w-0 space-y-1" aria-live="polite">
+                <p className="text-sm font-semibold wrap-anywhere text-plum-900">
+                  {file ? file.name : "Mulai dari dokumen yang mau dicek"}
+                </p>
+                <p className="text-xs leading-5 text-subtle">
                   {file ? (
                     <>
-                      {file.name}
-                      <span className="mt-1 block">
-                        {formatSize(file.size)}
-                        {" · "}
-                        {wordCount === undefined
-                          ? "Menghitung kata..."
-                          : wordCount === null
-                            ? isAi
-                              ? "Jumlah kata dihitung saat pembayaran"
-                              : "Jumlah kata tidak terbaca"
-                            : `${wordCount.toLocaleString("id-ID")} kata`}
-                      </span>
+                      {formatSize(file.size)} ·{" "}
+                      {wordCount === undefined
+                        ? "Menghitung kata…"
+                        : wordCount === null
+                          ? "Jumlah kata belum terbaca"
+                          : `${num(wordCount)} kata`}
                     </>
-                  ) : isAi ? (
-                    "PDF, DOCX, DOC, TXT"
                   ) : (
-                    plagiarismCheckout.uploadDescription
+                    <>
+                      {isAi ? "PDF, DOCX, DOC, atau TXT" : "Format PDF"} · Maks.{" "}
+                      {isAi ? aiPricing.maxSizeMb : plagiarisme.maxSizeMb} MB
+                    </>
                   )}
-                </span>
-              </span>
-            </label>
+                </p>
+              </div>
+              <Button
+                type="button"
+                size="pill"
+                onClick={() => fileInput.current?.click()}
+                className="gap-2"
+              >
+                <Upload className="size-4" aria-hidden />
+                {file ? "Ganti dokumen" : "Pilih dokumen"}
+              </Button>
+            </div>
             <input
+              ref={fileInput}
               id={uploadId}
+              aria-label="Pilih dokumen"
               type="file"
               accept={isAi ? AI_CHECK_ACCEPT : ".pdf,application/pdf"}
-              className="sr-only"
+              className="hidden"
               onChange={(event) => {
                 const next = event.target.files?.[0] ?? null
                 const request = wordRequest.current + 1
@@ -541,13 +458,135 @@ export function PlagiarismCheckout({
                   })
               }}
             />
-          </div>
+            {notice && (
+              <details className="group rounded-xl border border-line bg-surface/60 px-4 py-3">
+                <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
+                  <Info className="size-4 shrink-0 text-primary" aria-hidden />
+                  Ketentuan dokumen
+                  <ChevronDown
+                    className="ml-auto size-4 shrink-0 transition-transform group-open:rotate-180"
+                    aria-hidden
+                  />
+                </summary>
+                <p className="mt-3 text-sm leading-6 text-subtle">
+                  {notice.body}
+                </p>
+              </details>
+            )}
+          </section>
+          <section
+            aria-label="Kontak pesanan"
+            className="flex flex-col gap-5 rounded-2xl border border-line bg-white p-5 sm:p-6"
+          >
+            <FormStep
+              number={2}
+              title="Ke mana kabar pesananmu dikirim?"
+              description="Gunakan nomor WhatsApp yang aktif."
+            />
+            <label className="flex flex-col gap-2 text-sm font-medium tracking-[-0.02em]">
+              Nomor WhatsApp
+              <span className="relative">
+                <Phone
+                  className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-subtle"
+                  aria-hidden
+                />
+                <input
+                  type="tel"
+                  aria-describedby={`${formId}-phone-hint`}
+                  required
+                  name="phone"
+                  value={phone}
+                  onChange={(event) => setPhone(event.target.value)}
+                  placeholder="Contoh: 081234567890"
+                  autoComplete="tel"
+                  className="h-12 w-full rounded-xl border border-line bg-white pr-4 pl-11 text-base tracking-[-0.02em] outline-none placeholder:text-subtle focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/10"
+                />
+              </span>
+            </label>
+            <p
+              id={`${formId}-phone-hint`}
+              className="-mt-3 text-xs leading-5 text-subtle"
+            >
+              Informasi pesanan akan dikirim ke nomor ini. Pastikan nomornya
+              sudah benar, ya.
+            </p>
+          </section>
+          {service.filters && (
+            <fieldset className="flex min-w-0 flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
+              <legend className="sr-only">Pengaturan pengecekan</legend>
+              <FormStep
+                number={3}
+                title="Atur pengecekan"
+                description="Pilih bagian yang ingin diabaikan dari hasil similarity."
+              />
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {plagiarismFilters.map((filter) => {
+                  const isChecked = checked[filter.id]
+                  return (
+                    <label
+                      key={filter.id}
+                      className={`flex min-w-0 cursor-pointer gap-3 rounded-xl border p-4 transition-colors focus-within:ring-3 focus-within:ring-primary/15 ${isChecked ? "border-primary/50 bg-primary/5" : "border-line hover:border-primary/40"}`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() =>
+                          setChecked((current) => ({
+                            ...current,
+                            [filter.id]: !current[filter.id],
+                          }))
+                        }
+                        className="mt-0.5 size-4 shrink-0 accent-primary"
+                      />
+                      <span className="flex flex-col gap-0.5">
+                        <span className="text-sm font-semibold tracking-[-0.02em]">
+                          {filter.description}
+                        </span>
+                        <span className="text-xs leading-4 tracking-[-0.02em] text-subtle">
+                          {filter.title}
+                        </span>
+                      </span>
+                    </label>
+                  )
+                })}
+              </div>
+              {checked["exclude-matches"] && (
+                <div className="flex flex-col gap-3 rounded-xl border border-line p-4">
+                  <div className="flex flex-col gap-0.5">
+                    <p className="text-sm font-semibold tracking-[-0.02em]">
+                      Kecualikan Sumber yang Kurang Dari
+                    </p>
+                    <p className="text-xs leading-4 tracking-[-0.02em] text-subtle">
+                      Abaikan kecocokan di bawah batas minimum
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <input
+                      type="number"
+                      min={1}
+                      max={60000}
+                      step={1}
+                      inputMode="numeric"
+                      value={excludeAmount}
+                      onChange={(event) => setExcludeAmount(event.target.value)}
+                      aria-label="Batas minimum"
+                      className="h-12 w-20 rounded-xl border border-line text-center text-base tracking-[-0.02em] outline-none focus-visible:border-primary"
+                    />
+                    <span className="text-sm">Kata</span>
+                  </div>
+                </div>
+              )}
+            </fieldset>
+          )}
         </form>
 
-        <aside className="flex flex-col gap-6 rounded-2xl border border-line p-5 md:p-6">
+        <aside
+          aria-label="Ringkasan pembayaran"
+          className="flex min-w-0 flex-col gap-5 rounded-2xl border border-line bg-white p-5 shadow-[0_8px_32px_-12px_rgba(60,27,44,0.12)] sm:p-6 lg:sticky lg:top-24"
+        >
           <div className="flex flex-col gap-1">
             <h2 className="text-lg font-semibold tracking-[-0.02em]">
-              {plagiarismCheckout.summaryTitle}
+              Ringkasan pesanan
             </h2>
             <p className="text-sm tracking-[-0.02em] text-subtle">
               {service.summary}
@@ -564,6 +603,34 @@ export function PlagiarismCheckout({
               </span>
             </span>
           </div>
+          <details className="group rounded-xl border border-line px-4 py-3">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
+              Punya kode promo?
+              <ChevronDown
+                className="size-4 shrink-0 text-subtle transition-transform group-open:rotate-180"
+                aria-hidden
+              />
+            </summary>
+            <div className="mt-4">
+              <PromoField
+                value={promoInput}
+                onChange={(v) => {
+                  setPromoInput(v)
+                  setPromoError("")
+                }}
+                applied={activePromo}
+                error={
+                  promoError ||
+                  (promo && !activePromo
+                    ? "Dokumen berubah. Klik Gunakan lagi untuk menerapkan kode promo."
+                    : "")
+                }
+                busy={promoBusy}
+                onApply={() => void applyPromo()}
+                onRemove={removePromo}
+              />
+            </div>
+          </details>
           {isAi ? (
             <AiCheckSummary
               pricing={aiPricing}
@@ -582,7 +649,7 @@ export function PlagiarismCheckout({
                 </dd>
               </div>
               <PromoRows promo={activePromo} />
-              <div className="flex items-center justify-between font-semibold">
+              <div className="flex items-center justify-between gap-3 border-t border-line pt-4 font-semibold text-plum-900">
                 <dt>Total Pembayaran</dt>
                 <dd>
                   {rupiah(activePromo?.total ?? plagiarisme.startingPrice)}
@@ -597,20 +664,28 @@ export function PlagiarismCheckout({
             type="submit"
             form={formId}
             disabled={
+              !file ||
               busy ||
               (!uploadToken && !captcha.ready) ||
               wordCount === undefined ||
               !!limitError
             }
             size="pill-lg"
-            className="w-full"
+            className="w-full gap-2"
           >
+            {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
             {busy
               ? "Menyiapkan pesanan…"
               : isFree
                 ? "Konfirmasi Pesanan Gratis"
-                : plagiarismCheckout.payLabel}
+                : "Lanjut ke pembayaran"}
+            {!busy && <ArrowRight className="size-4" aria-hidden />}
           </Button>
+          {!file && (
+            <p className="-mt-2 text-center text-xs leading-5 text-subtle">
+              Pilih dokumen terlebih dahulu untuk melanjutkan.
+            </p>
+          )}
           {isFree && (
             <p className="text-center text-xs leading-5 text-subtle">
               Kode promo menutup seluruh harga, jadi tidak ada pembayaran yang
@@ -625,6 +700,30 @@ export function PlagiarismCheckout({
         </aside>
       </section>
     </>
+  )
+}
+
+function FormStep({
+  number,
+  title,
+  description,
+}: {
+  number: number
+  title: string
+  description: string
+}) {
+  return (
+    <div className="flex items-start gap-3">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+        {number}
+      </span>
+      <div className="min-w-0 space-y-1">
+        <h2 className="text-base leading-6 font-semibold tracking-[-0.02em] text-plum-900">
+          {title}
+        </h2>
+        <p className="text-sm leading-5 text-subtle">{description}</p>
+      </div>
+    </div>
   )
 }
 

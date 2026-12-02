@@ -249,7 +249,7 @@ export function SignTool() {
                 </option>
               ))}
             </select>
-            <span className="text-sm text-black/65">/ {doc.numPages}</span>
+            <span className="text-sm text-subtle">/ {doc.numPages}</span>
             <button
               disabled={page === doc.numPages || busy}
               onClick={() => setPage(page + 1)}
@@ -460,7 +460,7 @@ export function SignTool() {
             </section>
             <aside className="border-l border-line bg-white p-6">
               <h2 className="text-xl font-semibold">Pilihan tanda tangan</h2>
-              <p className="mt-2 text-sm text-black/65">
+              <p className="mt-2 text-sm text-subtle">
                 Tambahkan elemen, lalu geser ke posisi yang diinginkan.
               </p>
               <div className="mt-5 rounded-xl border border-primary bg-primary/10 p-4 text-primary">
@@ -487,7 +487,7 @@ export function SignTool() {
                       {["✎", "AC", "Aa", "▦", "T", "▣"][i]}
                     </span>
                     {kind}
-                    <span className="ml-auto text-black/65">+</span>
+                    <span className="ml-auto text-subtle">+</span>
                   </button>
                 ))}
               </div>
@@ -543,7 +543,7 @@ export function SignTool() {
               >
                 {busy ? "Menyimpan…" : "Tanda tangani & unduh"}
               </Button>
-              <p className="mt-3 text-xs text-black/65">
+              <p className="mt-3 text-xs text-subtle">
                 {marks.length} elemen ditambahkan · Tanpa sertifikat digital
               </p>
               {result && (

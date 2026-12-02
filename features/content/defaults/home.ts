@@ -10,7 +10,7 @@ export const homeDefault = {
     href: "#tools",
   },
   toolCategories: {
-    title: ["Yuk, Kuliah Jadi Mudah", "Bareng Ngampus"],
+    title: ["Yuk, Buat Kuliah Kamu Jadi Mudah!"],
     description:
       "Dari tugas, skripsi, sampai artikel ilmiah bahkan butuh refreshing? Ngampus bantu kamu beresin berbagai urusan yang sering bikin kuliah makin ribet.",
     items: [

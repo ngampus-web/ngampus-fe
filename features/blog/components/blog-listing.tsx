@@ -114,7 +114,7 @@ export async function BlogListing({ searchParams }: BlogPageProps) {
                   <h3 className="text-lg font-semibold tracking-[-0.02em] text-black">
                     {post.title}
                   </h3>
-                  <p className="text-sm font-normal tracking-[-0.02em] text-black/50">
+                  <p className="text-sm font-normal tracking-[-0.02em] text-subtle">
                     {formatPostMeta(post.publishedAt)}
                   </p>
                 </div>

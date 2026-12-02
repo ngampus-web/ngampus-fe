@@ -24,5 +24,14 @@ export function upgradeCreatorGuide<T extends typeof creatorDefault>(
       Object.assign(updated, { [key]: creatorDefault[key] })
     }
   }
-  return updated
+  return {
+    ...updated,
+    fees: updated.fees.map((fee) => ({
+      ...fee,
+      text: fee.text.replace(
+        /\b100[.,]000(?=\s+(?:views?|impressions?)\b)/gi,
+        "150.000"
+      ),
+    })),
+  }
 }

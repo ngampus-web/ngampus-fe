@@ -25,7 +25,7 @@ export function ComingSoonService({
           <Dialog.Title className="text-2xl font-semibold">
             Coming Soon
           </Dialog.Title>
-          <Dialog.Description className="text-sm leading-relaxed text-plum-700">
+          <Dialog.Description className="text-sm leading-relaxed text-subtle">
             {title} segera hadir di Ngampus.
           </Dialog.Description>
           <Dialog.Close asChild>

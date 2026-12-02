@@ -187,7 +187,7 @@ export function ProtectTool() {
                 Tampilkan password
               </label>
             </fieldset>
-            <p className="mt-5 text-xs leading-5 text-black/65">
+            <p className="mt-5 text-xs leading-5 text-subtle">
               Simpan password dengan baik. Password diperlukan setiap kali
               membuka PDF hasilnya.
             </p>

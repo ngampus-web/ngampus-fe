@@ -166,7 +166,7 @@ export function MarketplaceCatalog({
                   <h3 className="text-lg leading-snug font-semibold tracking-[-0.02em] lg:text-xl">
                     {step.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-plum-700 lg:text-base">
+                  <p className="text-sm leading-relaxed text-subtle lg:text-base">
                     {step.body}
                   </p>
                 </div>
@@ -193,7 +193,7 @@ export function MarketplaceCatalog({
                 <h3 className="text-base font-semibold tracking-[-0.02em]">
                   {item.title}
                 </h3>
-                <p className="text-sm leading-6 tracking-[-0.02em] text-black/70">
+                <p className="text-sm leading-6 tracking-[-0.02em] text-subtle">
                   {item.body}
                 </p>
               </li>

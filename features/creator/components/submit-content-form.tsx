@@ -62,11 +62,11 @@ export function SubmitContentForm() {
         <h1 className="text-2xl font-semibold tracking-[-0.02em]">
           Yeay, Kontenmu Berhasil Disubmit! 🎉
         </h1>
-        <p className="text-base leading-6 tracking-[-0.02em] text-black/70">
+        <p className="text-base leading-6 tracking-[-0.02em] text-subtle">
           Tinggal tunggu proses verifikasi dari tim Ngampus, ya. Pengecekan
           membutuhkan waktu maksimal 1 minggu.
         </p>
-        <p className="text-base leading-6 tracking-[-0.02em] text-black/70">
+        <p className="text-base leading-6 tracking-[-0.02em] text-subtle">
           Kalau submission-mu valid, reward akan langsung masuk ke saldo akunmu
           dan statusnya bisa kamu pantau lewat dashboard.
         </p>

@@ -51,7 +51,7 @@ export function WhyNgampus({
                     <h3 className="text-lg leading-snug font-semibold tracking-[-0.02em] lg:text-xl">
                       {item.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-plum-700 lg:text-base">
+                    <p className="text-sm leading-relaxed text-subtle lg:text-base">
                       {item.description}
                     </p>
                   </div>

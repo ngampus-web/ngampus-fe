@@ -35,8 +35,10 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "LAYANAN",
     links: [
-      { label: "Marketplace", href: "/marketplace" },
-      { label: "Plagiarisme", href: "/cek-plagiarisme" },
+      { label: "Marketplace Account", href: "/marketplace" },
+      { label: "Cek Plagiarisme", href: "/cek-plagiarisme/plagiarisme" },
+      { label: "Cek AI", href: "/cek-plagiarisme/cek-ai" },
+      { label: "Parafrase Manual", href: "/cek-plagiarisme/parafrase-manual" },
       { label: "File Tools", href: "/file-tools" },
     ],
   },
