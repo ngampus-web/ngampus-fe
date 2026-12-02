@@ -92,7 +92,7 @@ export function ToolCatalog() {
         <h1 className="max-w-[680px] text-4xl leading-tight font-semibold tracking-tight text-black sm:text-5xl">
           Kelola dan konversi PDF
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-black/70">
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-subtle">
           Pindai dokumen, gabungkan PDF, atau ubah file tugas ke PDF. Semua file
           diproses langsung di browser.
         </p>
@@ -114,7 +114,7 @@ export function ToolCatalog() {
                 <h2 className="mt-4 text-lg font-semibold tracking-tight">
                   {title}
                 </h2>
-                <p className="mt-1 mb-4 text-sm leading-relaxed text-black/70">
+                <p className="mt-1 mb-4 text-sm leading-relaxed text-subtle">
                   {tool.description}
                 </p>
                 <span className="mt-auto inline-flex items-center gap-2 text-sm font-medium group-hover:text-orange-600">

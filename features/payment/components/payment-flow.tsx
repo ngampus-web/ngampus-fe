@@ -27,6 +27,7 @@ import { OrderUnlock } from "./order-unlock"
 import { RequestError } from "@/lib/errors"
 import { usePaymentOrder } from "../hooks/use-payment-order"
 import { QrisPanel } from "./qris-panel"
+import { DocumentProcessing } from "./document-processing"
 import {
   effectiveStatus,
   formatFileSize,
@@ -292,21 +293,27 @@ export function PaymentFlow({
         <p className="mb-2 text-xs font-semibold tracking-widest text-primary uppercase">
           {isMarket ? "Marketplace" : details.title}
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-plum-900 md:text-4xl">
           {gateway && status === "pending"
             ? "Pembayaran QRIS"
             : status === "completed"
               ? "Pesanan selesai"
               : status === "processing"
-                ? "Pesanan sedang diproses"
+                ? isMarket
+                  ? "Pesanan sedang diproses"
+                  : "Dokumenmu sedang diproses"
                 : terminal
                   ? statusLabel
                   : "Konfirmasi pesanan"}
         </h1>
         <p className="mt-3 text-sm leading-6 text-subtle">
           {status === "pending"
-            ? "Periksa rincian pesananmu sebelum melanjutkan pembayaran."
-            : "Pantau status dan rincian pesananmu di sini."}
+            ? gateway
+              ? "Selesaikan pembayaran lewat aplikasi bank atau e-wallet pilihanmu."
+              : "Periksa rincian pesananmu sebelum melanjutkan pembayaran."
+            : status === "processing" && !isMarket
+              ? "Pembayaran sudah diterima. Pantau perkembangan dokumen dan unduh hasilnya di sini."
+              : "Pantau status dan rincian pesananmu di sini."}
         </p>
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -342,125 +349,42 @@ export function PaymentFlow({
               )}
             </p>
           </header>
-          <div className="border-b border-line px-4 py-6 md:px-7">
-            <ol aria-label="Tahapan pesanan" className="flex">
-              {["Menunggu Pembayaran", "Proses", "Selesai"].map((label, i) => (
-                <li
-                  key={label}
-                  aria-current={i === activeStep ? "step" : undefined}
-                  className="relative flex flex-1 flex-col items-center gap-3 text-center"
-                >
-                  {i < 2 && (
-                    <div
-                      className={`absolute top-4 left-1/2 h-0.5 w-full ${i < activeStep ? "bg-primary" : "bg-line"}`}
-                    />
-                  )}
-                  <span
-                    className={`relative flex size-9 items-center justify-center rounded-full border-2 text-sm font-semibold ${i <= activeStep && !terminal ? "border-primary bg-primary text-white" : "border-line bg-white text-subtle"}`}
-                  >
-                    {i < activeStep || status === "completed" ? (
-                      <Check className="size-4" />
-                    ) : (
-                      i + 1
-                    )}
-                  </span>
-                  <span
-                    className={`max-w-24 text-xs leading-5 ${i === activeStep ? "font-semibold text-black" : "text-subtle"}`}
-                  >
-                    {label}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="flex flex-col gap-6 p-5 md:p-7">
-            <dl className="grid grid-cols-1 gap-5 text-sm sm:grid-cols-2">
-              {(isMarket
-                ? [
-                    details.customerEmail
-                      ? ["Email pembeli", details.customerEmail]
-                      : ["Nama pembeli", details.customerName],
-                    ["Paket", details.plan],
-                    ["Durasi", details.duration],
-                    ["Garansi", details.warranty ?? "Sesuai ketentuan produk"],
-                    ...(details.accountType
-                      ? [["Tipe akun", details.accountType]]
-                      : []),
-                  ]
-                : [
-                    ["Nama file", details.fileName],
-                    ["Ukuran file", formatFileSize(details.fileSize)],
-                    ["Layanan", details.title],
-                    ...(details.kind === "paraphrase"
-                      ? [
-                          ["Nama", details.customerName],
-                          [
-                            "Jumlah kata",
-                            `${details.wordCount.toLocaleString("id-ID")} kata`,
-                          ],
-                          [
-                            "Bahasa",
-                            details.language === "id" ? "Indonesia" : "Inggris",
-                          ],
-                          ["Bidang", details.field || "Tidak ada"],
-                          ["Catatan", details.notes || "Tidak ada"],
-                          [
-                            "Estimasi pengerjaan",
-                            turnaroundOptions
-                              .filter((t) => t.id === details.turnaround)
-                              .map((t) => `${t.label} · ${t.duration}`)
-                              .join(""),
-                          ],
-                          ...details.reports.flatMap((r) => [
-                            [
-                              `Laporan ${r.type === "ai" ? "AI" : "Plagiarisme"}`,
-                              `${r.file.name} · ${formatFileSize(r.file.size)}`,
-                            ],
-                            [
-                              `Skor ${r.type === "ai" ? "AI" : "Plagiarisme"}`,
-                              `${r.initialScore}% → ${r.targetScore}%`,
-                            ],
-                          ]),
-                        ]
-                      : []),
-                  ]
-              )
-                .concat([["WhatsApp", `+${order.phone}`]])
-                .map(([label, value]) => (
-                  <div key={label} className="min-w-0">
-                    <dt className="mb-1.5 text-xs font-medium tracking-wide text-subtle uppercase">
-                      {label}
-                    </dt>
-                    <dd className="leading-6 break-words">{value}</dd>
-                  </div>
-                ))}
-            </dl>
-            {details.kind === "document" && details.filters.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {details.filters.map((f) => (
-                  <span
-                    key={f}
-                    className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-medium text-orange-800"
-                  >
-                    {f}
-                  </span>
-                ))}
-              </div>
-            )}
-            {status === "pending" && !gateway && (
-              <div className="flex gap-3 rounded-xl bg-surface p-4 text-sm leading-6">
-                <Clock3 className="mt-0.5 size-5 shrink-0 text-primary" />
-                <div>
-                  <p className="font-medium">
-                    Selesaikan pembayaran dalam{" "}
-                    <span className="tabular-nums">{remaining}</span>
-                  </p>
-                  <p className="text-subtle">
-                    Pesanan diproses setelah pembayaran terverifikasi.
-                  </p>
-                </div>
-              </div>
-            )}
+          {!(gateway && status === "pending") && (
+            <div className="border-b border-line px-4 py-6 md:px-7">
+              <ol aria-label="Tahapan pesanan" className="flex">
+                {["Menunggu Pembayaran", "Proses", "Selesai"].map(
+                  (label, i) => (
+                    <li
+                      key={label}
+                      aria-current={i === activeStep ? "step" : undefined}
+                      className="relative flex flex-1 flex-col items-center gap-3 text-center"
+                    >
+                      {i < 2 && (
+                        <div
+                          className={`absolute top-4 left-1/2 h-0.5 w-full ${i < activeStep ? "bg-primary" : "bg-line"}`}
+                        />
+                      )}
+                      <span
+                        className={`relative flex size-9 items-center justify-center rounded-full border-2 text-sm font-semibold ${i <= activeStep && !terminal ? "border-primary bg-primary text-white" : "border-line bg-white text-subtle"}`}
+                      >
+                        {i < activeStep || status === "completed" ? (
+                          <Check className="size-4" />
+                        ) : (
+                          i + 1
+                        )}
+                      </span>
+                      <span
+                        className={`max-w-24 text-xs leading-5 ${i === activeStep ? "font-semibold text-black" : "text-subtle"}`}
+                      >
+                        {label}
+                      </span>
+                    </li>
+                  )
+                )}
+              </ol>
+            </div>
+          )}
+          <div className="flex min-w-0 flex-col gap-6 p-5 md:p-7">
             {status === "pending" && gateway && live && (
               <QrisPanel
                 code={orderId}
@@ -486,18 +410,120 @@ export function PaymentFlow({
                 </span>
               </div>
             )}
-            {status === "processing" && (
+            {status === "processing" && !isMarket && (
+              <DocumentProcessing
+                paraphrase={details.slug === "parafrase-manual"}
+              />
+            )}
+            <details
+              open={
+                !(gateway && status === "pending") && status !== "processing"
+              }
+              className="group"
+            >
+              <summary className="mb-5 cursor-pointer text-sm font-semibold text-plum-900">
+                Detail pesanan
+              </summary>
+              <dl className="grid grid-cols-1 gap-5 text-sm sm:grid-cols-2">
+                {(isMarket
+                  ? [
+                      details.customerEmail
+                        ? ["Email pembeli", details.customerEmail]
+                        : ["Nama pembeli", details.customerName],
+                      ["Paket", details.plan],
+                      ["Durasi", details.duration],
+                      [
+                        "Garansi",
+                        details.warranty ?? "Sesuai ketentuan produk",
+                      ],
+                      ...(details.accountType
+                        ? [["Tipe akun", details.accountType]]
+                        : []),
+                    ]
+                  : [
+                      ["Nama file", details.fileName],
+                      ["Ukuran file", formatFileSize(details.fileSize)],
+                      ["Layanan", details.title],
+                      ...(details.kind === "paraphrase"
+                        ? [
+                            ["Nama", details.customerName],
+                            [
+                              "Jumlah kata",
+                              `${details.wordCount.toLocaleString("id-ID")} kata`,
+                            ],
+                            [
+                              "Bahasa",
+                              details.language === "id"
+                                ? "Indonesia"
+                                : "Inggris",
+                            ],
+                            ["Bidang", details.field || "Tidak ada"],
+                            ["Catatan", details.notes || "Tidak ada"],
+                            [
+                              "Estimasi pengerjaan",
+                              turnaroundOptions
+                                .filter((t) => t.id === details.turnaround)
+                                .map((t) => `${t.label} · ${t.duration}`)
+                                .join(""),
+                            ],
+                            ...details.reports.flatMap((r) => [
+                              [
+                                `Laporan ${r.type === "ai" ? "AI" : "Plagiarisme"}`,
+                                `${r.file.name} · ${formatFileSize(r.file.size)}`,
+                              ],
+                              [
+                                `Skor ${r.type === "ai" ? "AI" : "Plagiarisme"}`,
+                                `${r.initialScore}% → ${r.targetScore}%`,
+                              ],
+                            ]),
+                          ]
+                        : []),
+                    ]
+                )
+                  .concat([["WhatsApp", `+${order.phone}`]])
+                  .map(([label, value]) => (
+                    <div key={label} className="min-w-0">
+                      <dt className="mb-1.5 text-xs font-medium tracking-wide text-subtle uppercase">
+                        {label}
+                      </dt>
+                      <dd className="leading-6 break-words">{value}</dd>
+                    </div>
+                  ))}
+              </dl>
+              {details.kind === "document" && details.filters.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {details.filters.map((f) => (
+                    <span
+                      key={f}
+                      className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-medium text-orange-800"
+                    >
+                      {f}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </details>
+            {status === "pending" && !gateway && (
+              <div className="flex gap-3 rounded-xl bg-surface p-4 text-sm leading-6">
+                <Clock3 className="mt-0.5 size-5 shrink-0 text-primary" />
+                <div>
+                  <p className="font-medium">
+                    Selesaikan pembayaran dalam{" "}
+                    <span className="tabular-nums">{remaining}</span>
+                  </p>
+                  <p className="text-subtle">
+                    Pesanan diproses setelah pembayaran terverifikasi.
+                  </p>
+                </div>
+              </div>
+            )}
+            {status === "processing" && isMarket && (
               <div role="status" className="rounded-2xl bg-orange-50 p-5">
                 <LoaderCircle className="mb-3 size-7 animate-spin text-primary" />
-                <h3 className="font-semibold">
-                  {isMarket ? "Sedang diproses" : "Dokumenmu sedang diproses"}
-                </h3>
+                <h3 className="font-semibold">Sedang diproses</h3>
                 <p className="mt-2 text-sm leading-6 text-subtle">
-                  {isMarket
-                    ? "Akun sedang disiapkan admin (biasanya 1–30 menit, maksimal 3 jam). Detail akun akan dikirim melalui WhatsApp & email."
-                    : details.slug === "parafrase-manual"
-                      ? "Tim sedang meninjau dan mengerjakan parafrase dokumenmu."
-                      : "Hasil pengecekan akan tersedia di halaman ini setelah proses selesai."}
+                  Akun sedang disiapkan admin (biasanya 1–30 menit, maksimal 3
+                  jam). Detail akun akan dikirim melalui WhatsApp &amp; email.
                 </p>
               </div>
             )}
@@ -722,7 +748,7 @@ export function PaymentFlow({
             )}
           </div>
         </article>
-        <aside className="flex flex-col gap-5 rounded-3xl border border-line bg-white p-6 lg:sticky lg:top-6">
+        <aside className="flex min-w-0 flex-col gap-5 rounded-3xl border border-line bg-white p-6 lg:sticky lg:top-24">
           <div className="flex items-center gap-3">
             <span className="rounded-xl bg-orange-50 p-2.5 text-primary">
               {isMarket ? (
@@ -748,7 +774,11 @@ export function PaymentFlow({
               <dd>{rupiah(order.amount)}</dd>
             </div>
             <div className="flex justify-between gap-4 border-t border-line pt-4">
-              <dt className="font-semibold">Total bayar</dt>
+              <dt className="font-semibold">
+                {status === "processing" || status === "completed"
+                  ? "Total dibayar"
+                  : "Total bayar"}
+              </dt>
               <dd className="text-xl font-semibold text-primary">
                 {rupiah(order.amount)}
               </dd>
@@ -756,7 +786,9 @@ export function PaymentFlow({
           </dl>
           <p className="text-xs leading-5 text-subtle">
             {live
-              ? "Total dihitung oleh server dari paket yang kamu pilih."
+              ? status === "processing" || status === "completed"
+                ? "Pembayaran sudah diterima. Simpan nomor pesanan untuk melihat perkembangannya."
+                : "Periksa total pembayaran sebelum mengonfirmasi di aplikasi bank atau e-wallet."
               : "Total pratinjau. Biaya gateway, jika ada, akan dihitung dan ditampilkan oleh backend sebelum pembayaran."}
           </p>
           {status === "pending" && !gateway && (

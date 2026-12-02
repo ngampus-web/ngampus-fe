@@ -153,13 +153,11 @@ export function Scanner() {
             <div className="mb-3 flex items-center justify-between">
               <h2 className="font-semibold">
                 Halaman dokumen{" "}
-                <span className="ml-1 rounded-full bg-neutral-100 px-2 py-1 text-xs text-black/65">
+                <span className="ml-1 rounded-full bg-neutral-100 px-2 py-1 text-xs text-subtle">
                   {pages.length}/20
                 </span>
               </h2>
-              <span className="text-xs text-black/65">
-                Urutan mengikuti PDF
-              </span>
+              <span className="text-xs text-subtle">Urutan mengikuti PDF</span>
             </div>
             <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {pages.map((p, i) => (
@@ -187,7 +185,7 @@ export function Scanner() {
                   <div className="p-2">
                     <p
                       title={p.file.name}
-                      className="truncate px-1 text-xs text-black/65"
+                      className="truncate px-1 text-xs text-subtle"
                     >
                       {p.file.name}
                     </p>
@@ -252,7 +250,7 @@ export function Scanner() {
         <div className="rounded-2xl border border-line bg-white p-4">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-semibold">Tampilan hasil</h2>
-            <span className="text-xs text-black/65">Ukuran A4</span>
+            <span className="text-xs text-subtle">Ukuran A4</span>
           </div>
           <div className="grid grid-cols-2 gap-3">
             {[
@@ -285,7 +283,7 @@ export function Scanner() {
                   <span className="block text-sm font-medium">
                     {option.title}
                   </span>
-                  <span className="mt-1 block text-xs text-black/65">
+                  <span className="mt-1 block text-xs text-subtle">
                     {option.description}
                   </span>
                 </span>
@@ -315,7 +313,7 @@ export function Scanner() {
             ? `Buat & unduh PDF · ${pages.length} halaman`
             : "Tambahkan foto untuk membuat PDF"}
       </Button>
-      <p role="status" className="text-center text-xs text-black/65">
+      <p role="status" className="text-center text-xs text-subtle">
         {complete
           ? "PDF berhasil dibuat. Unduhan sudah dimulai."
           : "Diproses di perangkatmu. Foto tidak diunggah ke server."}

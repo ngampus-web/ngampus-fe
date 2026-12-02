@@ -169,7 +169,7 @@ export function CameraCapture({
         </p>
       )}
       <div className="p-4">
-        <p className="mb-4 text-center text-sm text-black/65">
+        <p className="mb-4 text-center text-sm text-subtle">
           {shot
             ? "Pastikan seluruh isi dokumen terlihat jelas."
             : "Posisikan dokumen di tempat terang dan pastikan seluruh tepinya terlihat."}

@@ -66,6 +66,8 @@ function upgradePlagiarismCopy(content: PageContent<"plagiarism">) {
                 ? defaults.title
                 : service.title,
             description: [
+              "Cek kemiripan dokumenmu dengan Ngampus Similarity Checker untuk pengecekan plagiarisme. Praktis dan terjangkau!",
+              "Cek kemiripan dokumenmu dengan Ngampus Similarity Checker untuk pengecekan plagiarisme. Praktis dan terjangkau! Cek dulu sebelum submit tugas ke kampus, biar lebih siap!",
               "Cek similarity tugasmu dengan Plagiarisme, biar kamu bisa tahu bagian mana yang perlu diperbaiki",
               "Dokumenmu diperiksa dengan alternatif Plagiarisme menggunakan sistem Ngampus Similarity Checker dengan praktis dan terjangkau",
             ].includes(service.description)

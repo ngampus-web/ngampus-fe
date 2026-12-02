@@ -36,12 +36,13 @@ export function ToolCategories({
   content: PageContent<"home">["toolCategories"]
   features: FeatureFlags
 }) {
-  const title =
-    content.title.length === 2 &&
-    content.title[0] === "Kuliah lebih praktis" &&
-    content.title[1] === "bareng Ngampus"
-      ? homeDefault.toolCategories.title
-      : content.title
+  const title = [
+    "Kuliah lebih praktis bareng Ngampus",
+    "Kebutuhan mahasiswa, lengkap di satu tempat",
+    "Yuk, Kuliah Jadi Mudah Bareng Ngampus",
+  ].includes(content.title.join(" "))
+    ? homeDefault.toolCategories.title
+    : content.title
   const categories = content.items
     .map(({ title, href }) => ({
       title,
@@ -75,7 +76,7 @@ export function ToolCategories({
   return (
     <section
       id="tools"
-      className="w-full scroll-mt-16 px-5 pt-8 pb-16 text-plum-900 sm:px-8 md:pt-12 md:pb-20 lg:min-h-[732px] lg:pt-16"
+      className="w-full scroll-mt-16 px-5 pt-12 pb-16 text-plum-900 sm:px-8 md:pt-20 md:pb-20 lg:min-h-[732px] lg:pt-28"
     >
       <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-10 md:gap-14">
         <SectionHeading
@@ -83,9 +84,9 @@ export function ToolCategories({
           as="h1"
           description={content.description}
           align="center"
-          className="gap-4 [&_h1]:text-[clamp(2rem,4.5vw,3.5rem)] [&_h1]:leading-[1.08] [&_h1]:font-semibold [&_h1]:tracking-[-0.045em] [&_p]:max-w-[38rem] [&_p]:leading-relaxed [&_p]:text-plum-700"
+          className="gap-4 [&_h1]:text-[clamp(2rem,4.5vw,3.5rem)] [&_h1]:leading-[1.08] [&_h1]:font-semibold [&_h1]:tracking-[-0.045em] [&_p]:max-w-[38rem] [&_p]:leading-relaxed [&_p]:text-subtle"
         />
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-6 lg:grid-cols-[repeat(auto-fit,minmax(10.5rem,1fr))]">
+        <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-6 lg:mt-6 lg:grid-cols-[repeat(auto-fit,minmax(10.5rem,1fr))]">
           {items.map(({ title, href, artwork, comingSoon }) => {
             const card = (
               <>

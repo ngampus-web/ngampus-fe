@@ -3,7 +3,13 @@ import { notify } from "@/lib/toast"
 import { RequestError, UserFacingError } from "@/lib/errors"
 
 import { useId, useRef, useState, type ReactNode } from "react"
-import { FileText, Upload, Clock3, MessageCircle } from "lucide-react"
+import {
+  ArrowRight,
+  FileText,
+  Upload,
+  Clock3,
+  MessageCircle,
+} from "lucide-react"
 import { Breadcrumb } from "@/components/layout/breadcrumb"
 import { Button } from "@/components/ui/button"
 import {
@@ -66,7 +72,7 @@ async function uploadOnce(
 }
 
 const inputStyle =
-  "w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 disabled:bg-surface"
+  "min-h-12 w-full min-w-0 rounded-xl border border-line bg-white px-4 py-3 text-base outline-none placeholder:text-subtle focus:border-primary focus:ring-3 focus:ring-primary/10 disabled:bg-surface sm:text-sm"
 function Section({
   number,
   title,
@@ -77,9 +83,9 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section className="rounded-3xl border border-line bg-white p-5 md:p-7">
-      <h2 className="mb-6 flex items-center gap-3 text-lg font-semibold tracking-tight">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm text-white">
+    <section className="min-w-0 rounded-2xl border border-line bg-white p-5 sm:p-6">
+      <h2 className="mb-5 flex items-start gap-3 text-base leading-8 font-semibold tracking-[-0.02em] text-plum-900">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
           {number}
         </span>
         {title}
@@ -109,13 +115,15 @@ function FilePicker({
     <div className="flex min-w-0 flex-col">
       <label
         htmlFor={id}
-        className="flex min-h-40 flex-1 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-line bg-surface p-5 text-center focus-within:ring-2 focus-within:ring-primary hover:border-primary"
+        className={`flex min-h-60 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-5 text-center transition-colors focus-within:ring-3 focus-within:ring-primary/15 hover:border-primary/50 ${file ? "border-primary/40 bg-primary/5" : "border-line bg-surface/60"}`}
       >
-        <Upload className="size-5 text-primary" aria-hidden />
-        <span className="text-sm font-semibold">{label}</span>
-        {/* One line, so the two cards keep the same layout whatever the name. */}
+        <span className="flex size-12 items-center justify-center rounded-xl bg-white text-primary shadow-sm">
+          <Upload className="size-5" aria-hidden />
+        </span>
+        <span className="text-sm font-semibold text-plum-900">{label}</span>
+        {/* Keep long document names inside the upload card. */}
         <span
-          className="block max-w-full truncate text-xs leading-5 text-subtle"
+          className="block max-w-full text-xs leading-5 wrap-anywhere text-subtle"
           title={file?.name}
         >
           {file
@@ -123,8 +131,10 @@ function FilePicker({
             : `${extension.toUpperCase()} · Maksimal ${maxFileMb} MB`}
         </span>
         {/* Always takes its row, so cards with and without a file line up. */}
-        <div className="flex h-6 items-center">{file ? status : null}</div>
-        <span className="text-xs text-primary">
+        <div className="flex min-h-6 max-w-full items-center justify-center">
+          {file ? status : null}
+        </div>
+        <span className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-white">
           {file ? "Ganti file" : "Pilih file"}
         </span>
         <input
@@ -375,20 +385,21 @@ export function ParaphraseCheckout({
           { label: "Parafrase Manual" },
         ]}
       />
-      <article className="mx-auto w-full max-w-[1160px] px-5 py-10 md:px-10 lg:py-14">
+      <article className="mx-auto w-full max-w-[1180px] px-5 py-8 md:px-10 lg:py-12">
         <div className="mb-8 max-w-2xl">
-          <p className="mb-2 text-xs font-semibold tracking-widest text-primary uppercase">
+          <p className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-widest text-primary uppercase">
+            <FileText className="size-4" aria-hidden />
             Dikerjakan oleh tim Ngampus
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+          <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.035em] text-plum-900 md:text-[36px]">
             Parafrase Manual
           </h1>
-          <p className="mt-3 text-sm leading-6 text-subtle">
+          <p className="mt-3 text-sm leading-6 text-subtle md:text-base">
             Ceritakan kebutuhanmu. Kami bantu merapikan tulisan dengan tetap
             menjaga makna dan konteksnya.
           </p>
         </div>
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
           <form
             id={id}
             className="flex min-w-0 flex-col gap-5"
@@ -398,15 +409,15 @@ export function ParaphraseCheckout({
             }}
           >
             <fieldset disabled={busy} className="contents">
-              <Section number={1} title="Mau Parafrase Apa?">
+              <Section number={1} title="Pilih kebutuhan parafrasemu">
                 <div className="grid gap-3 sm:grid-cols-3">
                   {paraphraseServices.map((option) => (
                     <label
                       key={option.id}
-                      className={`cursor-pointer rounded-2xl border p-4 ${service === option.id ? "border-primary bg-orange-50" : "border-line"}`}
+                      className={`min-w-0 cursor-pointer rounded-xl border p-4 transition-colors focus-within:ring-3 focus-within:ring-primary/15 ${service === option.id ? "border-primary/50 bg-primary/5" : "border-line hover:border-primary/40"}`}
                     >
                       <input
-                        className="mb-3 accent-primary"
+                        className="mb-3 size-4 accent-primary"
                         type="radio"
                         name={`${id}-service`}
                         value={option.id}
@@ -416,7 +427,7 @@ export function ParaphraseCheckout({
                           setError("")
                         }}
                       />
-                      <span className="block text-sm font-semibold">
+                      <span className="block text-sm font-semibold text-plum-900">
                         {option.label}
                       </span>
                       <span className="mt-2 block text-xs leading-5 text-subtle">
@@ -426,12 +437,14 @@ export function ParaphraseCheckout({
                   ))}
                 </div>
               </Section>
-              <Section number={2} title="Upload File">
+              <Section number={2} title="Unggah dokumen dan laporan">
                 <p className="mb-4 text-sm leading-6 text-subtle">
                   Pilih dokumen asli dalam format DOCX dan laporan hasil
                   pengecekan dalam format PDF.
                 </p>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div
+                  className={`grid gap-4 sm:grid-cols-2 ${reportTypes.length > 1 ? "sm:[&>div:first-child]:col-span-2" : ""}`}
+                >
                   <FilePicker
                     label="Dokumen asli"
                     extension="docx"
@@ -505,7 +518,7 @@ export function ParaphraseCheckout({
                   </p>
                 )}
               </Section>
-              <Section number={3} title="Kebutuhan Parafrase">
+              <Section number={3} title="Tentukan target parafrasemu">
                 <p className="mb-5 text-sm leading-6 text-subtle">
                   Isi skor awal sesuai laporan PDF, lalu tentukan target yang
                   kamu butuhkan. Target minimal {rates.minTarget}% dan harus di
@@ -518,7 +531,7 @@ export function ParaphraseCheckout({
                         {type === "ai" ? "AI" : "Plagiarisme"}
                       </legend>
                       <div className="grid gap-4 sm:grid-cols-2">
-                        <label className="space-y-2 text-sm">
+                        <label className="block min-w-0 space-y-2 text-sm font-medium">
                           <span>
                             Skor awal {type === "ai" ? "AI" : "Plagiarisme"} (%)
                           </span>
@@ -557,7 +570,7 @@ export function ParaphraseCheckout({
                             </span>
                           )}
                         </label>
-                        <label className="space-y-2 text-sm">
+                        <label className="block min-w-0 space-y-2 text-sm font-medium">
                           <span>
                             Target {type === "ai" ? "AI" : "Plagiarisme"} (%)
                           </span>
@@ -581,9 +594,9 @@ export function ParaphraseCheckout({
                     </fieldset>
                   ))}
                 </div>
-                <label className="mt-6 block space-y-2 text-sm">
+                <label className="mt-6 block space-y-2 text-sm font-medium">
                   <span>
-                    Apakah ada note untuk Ngampus?{" "}
+                    Ada catatan untuk tim Ngampus?{" "}
                     <span className="text-subtle">(opsional)</span>
                   </span>
                   <textarea
@@ -596,7 +609,7 @@ export function ParaphraseCheckout({
                   />
                 </label>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <label className="space-y-2 text-sm">
+                  <label className="block min-w-0 space-y-2 text-sm font-medium">
                     <span>Bahasa dokumen</span>
                     <Select
                       value={language}
@@ -611,7 +624,7 @@ export function ParaphraseCheckout({
                       </SelectContent>
                     </Select>
                   </label>
-                  <label className="space-y-2 text-sm">
+                  <label className="block min-w-0 space-y-2 text-sm font-medium">
                     <span>
                       Bidang <span className="text-subtle">(opsional)</span>
                     </span>
@@ -625,12 +638,12 @@ export function ParaphraseCheckout({
                   </label>
                 </div>
               </Section>
-              <Section number={4} title="Kontak WhatsApp">
+              <Section number={4} title="Ke mana hasilnya dikirim?">
                 <p className="mb-4 text-sm leading-6 text-subtle">
                   Hasil parafrase akan dikirimkan melalui WhatsApp kamu.
                 </p>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="space-y-2 text-sm">
+                  <label className="block min-w-0 space-y-2 text-sm font-medium">
                     <span>Nama lengkap</span>
                     <input
                       className={inputStyle}
@@ -642,35 +655,35 @@ export function ParaphraseCheckout({
                       onChange={(e) => setName(e.target.value)}
                     />
                   </label>
-                  <label className="space-y-2 text-sm">
+                  <label className="block min-w-0 space-y-2 text-sm font-medium">
                     <span>Nomor WhatsApp</span>
                     <input
                       className={inputStyle}
                       required
                       type="tel"
                       autoComplete="tel"
-                      placeholder="08xxxxxxxxxx"
+                      placeholder="Contoh: 081234567890"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                     />
                   </label>
                 </div>
               </Section>
-              <Section number={5} title="Estimasi Pengerjaan">
+              <Section number={5} title="Pilih waktu pengerjaan">
                 <div className="grid gap-3 sm:grid-cols-3">
                   {turnaroundOptions.map((option) => (
                     <label
                       key={option.id}
-                      className={`cursor-pointer rounded-2xl border p-4 ${turnaround === option.id ? "border-primary bg-orange-50" : "border-line"}`}
+                      className={`min-w-0 cursor-pointer rounded-xl border p-4 transition-colors focus-within:ring-3 focus-within:ring-primary/15 ${turnaround === option.id ? "border-primary/50 bg-primary/5" : "border-line hover:border-primary/40"}`}
                     >
                       <input
-                        className="mb-3 accent-primary"
+                        className="mb-3 size-4 accent-primary"
                         type="radio"
                         name={`${id}-time`}
                         checked={turnaround === option.id}
                         onChange={() => setTurnaround(option.id)}
                       />
-                      <span className="block text-sm font-semibold">
+                      <span className="block text-sm font-semibold text-plum-900">
                         {option.label}
                       </span>
                       <span className="mt-2 block text-sm text-subtle">
@@ -688,11 +701,13 @@ export function ParaphraseCheckout({
               </Section>
             </fieldset>
           </form>
-          <aside className="flex min-w-0 flex-col gap-5 rounded-3xl border border-line bg-white p-6 lg:sticky lg:top-24">
-            <h2 className="text-lg font-semibold">Ringkasan pesanan</h2>
+          <aside className="flex min-w-0 flex-col gap-5 rounded-2xl border border-line bg-white p-5 shadow-[0_8px_32px_-12px_rgba(60,27,44,0.12)] sm:p-6 lg:sticky lg:top-24">
+            <h2 className="text-lg font-semibold text-plum-900">
+              Ringkasan pesanan
+            </h2>
             <div className="rounded-xl bg-surface p-4">
               <p className="text-sm font-semibold">{selectedService.label}</p>
-              <p className="mt-2 text-xs break-all text-subtle">
+              <p className="mt-2 text-xs leading-5 wrap-anywhere text-subtle">
                 {document?.name ?? "Belum ada dokumen"}
               </p>
               {wordCount && (
@@ -716,7 +731,7 @@ export function ParaphraseCheckout({
               className="flex justify-between gap-3 border-t border-line pt-5"
             >
               <span className="text-sm font-semibold">Total pratinjau</span>
-              <strong className="text-xl text-primary">
+              <strong className="shrink-0 text-xl text-plum-900">
                 {price ? rupiah(price.total) : "—"}
               </strong>
             </div>
@@ -743,16 +758,22 @@ export function ParaphraseCheckout({
                 counting ||
                 !price
               }
-              className="h-12 w-full rounded-full"
+              className="h-12 w-full gap-2 rounded-full"
             >
               {busy
                 ? "Membuat pesanan…"
                 : counting
                   ? "Menghitung kata…"
-                  : "Bayar Sekarang"}
+                  : "Lanjut ke pembayaran"}
+              {!busy && !counting && (
+                <ArrowRight className="size-4" aria-hidden />
+              )}
             </Button>
-            <div className="flex gap-3 rounded-xl bg-orange-50 p-4 text-xs leading-5 text-orange-900">
-              <MessageCircle className="mt-0.5 size-4 shrink-0" />
+            <div className="flex gap-3 rounded-xl border border-primary/15 bg-primary/5 p-4 text-xs leading-5 text-subtle">
+              <MessageCircle
+                className="mt-0.5 size-4 shrink-0 text-primary"
+                aria-hidden
+              />
               <p>
                 Kalau sudah selesai, hasilnya akan langsung dikirim ke WhatsApp
                 kamu!

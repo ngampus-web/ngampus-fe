@@ -32,7 +32,9 @@ export function SectionHeading({
           </span>
         ))}
       </Heading>
-      {description ? <p className="tracking-[-0.02em]">{description}</p> : null}
+      {description ? (
+        <p className="tracking-[-0.02em] text-subtle">{description}</p>
+      ) : null}
     </div>
   )
 }

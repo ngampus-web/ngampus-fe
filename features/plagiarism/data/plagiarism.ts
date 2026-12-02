@@ -1,6 +1,6 @@
 import type { PromoSlide } from "../../../components/shared/promo-slides"
 export const plagiarismDescription =
-  "Cek kemiripan dokumenmu dengan Ngampus Similarity Checker untuk pengecekan plagiarisme. Praktis dan terjangkau! Cek dulu sebelum submit tugas ke kampus, biar lebih siap!"
+  "Cek kemiripan dokumenmu dengan Ngampus Similarity Checker untuk pengecekan plagiarisme."
 
 export const plagiarismHub = {
   title: ["Cek tulisanmu", "sebelum dikumpulin"],

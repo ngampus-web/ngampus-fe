@@ -2,7 +2,6 @@
 import { notify } from "@/lib/toast"
 import { errorMessage } from "@/lib/errors"
 
-import { ExternalLink, LoaderCircle, RefreshCw } from "lucide-react"
 import QRCode from "qrcode"
 import { useCallback, useEffect, useState } from "react"
 
@@ -10,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import type { PaymentSession } from "@/types/api"
 
 import { apiGateway } from "../services/api-gateway"
-import { rupiah } from "../services/order-rules"
+import { QrisPaymentCard } from "./qris-payment-card"
 
 /** Creates/loads the QRIS session for a live order and renders its QR. */
 export function QrisPanel({
@@ -72,77 +71,18 @@ export function QrisPanel({
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-2xl border border-line bg-surface p-6 text-center">
-      {loading ? (
-        <div
-          role="status"
-          className="flex size-[248px] items-center justify-center rounded-2xl bg-white"
-        >
-          <LoaderCircle
-            className="size-8 animate-spin text-primary"
-            aria-label="Menyiapkan QRIS"
-          />
-        </div>
-      ) : error ? (
-        <div role="alert" className="flex flex-col items-center gap-3 py-6">
-          <p className="max-w-sm text-sm leading-6 text-subtle">{error}</p>
-          <Button variant="outline" size="pill" onClick={() => void load(true)}>
-            <RefreshCw className="size-4" /> Coba lagi
-          </Button>
-        </div>
-      ) : (
+    <QrisPaymentCard
+      code={code}
+      qr={qr}
+      amount={session?.amount ?? null}
+      remaining={remaining}
+      loading={loading}
+      error={error}
+      paymentUrl={session?.paymentUrl}
+      onRetry={() => void load(true)}
+    >
+      {!loading && !error && (
         <>
-          {qr ? (
-            // eslint-disable-next-line @next/next/no-img-element -- generated data URL
-            <img
-              src={qr}
-              alt={`QRIS pembayaran ${code}`}
-              width={248}
-              height={248}
-              className="rounded-2xl border border-line bg-white p-3"
-            />
-          ) : null}
-          <div className="flex flex-col gap-1">
-            <p className="text-2xl font-semibold text-primary">
-              {rupiah(session?.amount ?? 0)}
-            </p>
-            <p className="text-sm text-subtle">
-              {qr
-                ? "Scan dengan aplikasi bank atau e-wallet yang mendukung QRIS"
-                : "Lanjutkan pembayaran melalui tautan di bawah."}
-            </p>
-          </div>
-          <span className="text-sm text-subtle">
-            Waktu tersisa{" "}
-            <strong className="text-black tabular-nums">{remaining}</strong>
-          </span>
-          <div
-            role="status"
-            className="flex max-w-sm flex-col items-center gap-2"
-          >
-            <p className="inline-flex items-center gap-2 text-sm font-medium text-subtle">
-              <LoaderCircle
-                aria-hidden="true"
-                className="size-4 shrink-0 animate-spin motion-reduce:animate-none"
-              />
-              Menunggu pembayaran terkonfirmasi
-            </p>
-            <p className="text-xs leading-5 text-subtle">
-              Sudah membayar? Tunggu konfirmasi otomatis dan jangan melakukan
-              pembayaran ulang. Halaman akan berpindah setelah pembayaran
-              terverifikasi.
-            </p>
-          </div>
-          {session?.paymentUrl && (
-            <a
-              href={session.paymentUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-primary underline"
-            >
-              Buka halaman pembayaran <ExternalLink className="size-3.5" />
-            </a>
-          )}
           {session?.reference?.startsWith("LOCAL-") && (
             <div className="flex w-full flex-col gap-2 border-t border-dashed border-line pt-4">
               <p className="text-xs font-semibold text-subtle">
@@ -167,6 +107,6 @@ export function QrisPanel({
           )}
         </>
       )}
-    </div>
+    </QrisPaymentCard>
   )
 }

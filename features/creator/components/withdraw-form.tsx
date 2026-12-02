@@ -38,11 +38,11 @@ export function WithdrawForm() {
         <h1 className="text-2xl font-semibold tracking-[-0.02em]">
           Yeay, Pengajuan Withdraw Berhasil! 🎉
         </h1>
-        <p className="text-base leading-6 tracking-[-0.02em] text-black/70">
+        <p className="text-base leading-6 tracking-[-0.02em] text-subtle">
           Pengajuan penarikan saldomu berhasil dikirim. Tim Ngampus akan
           memprosesnya dalam waktu maksimal 2 × 24 jam, ya
         </p>
-        <p className="text-base leading-6 tracking-[-0.02em] text-black/70">
+        <p className="text-base leading-6 tracking-[-0.02em] text-subtle">
           Kamu bisa memantau status penarikan dan melihat riwayatnya melalui
           dashboard
         </p>
@@ -187,7 +187,7 @@ export function WithdrawForm() {
         <Input name="note" placeholder="Opsional" className={fieldClass} />
       </label>
 
-      <p className="rounded-2xl bg-primary/5 p-4 text-sm leading-6 text-black/70">
+      <p className="rounded-2xl bg-primary/5 p-4 text-sm leading-6 text-subtle">
         Proses penarikan saldo membutuhkan waktu maksimal 2 × 24 jam. Dana akan
         ditransfer langsung ke rekening yang kamu cantumkan oleh tim Ngampus.
         Kamu dapat memantau status penarikan melalui{" "}
