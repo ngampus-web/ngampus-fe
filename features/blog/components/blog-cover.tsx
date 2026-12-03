@@ -5,7 +5,10 @@ const OPTIMIZABLE_HOSTS = new Set(["cdn.ngampus.co.id"])
 function shouldSkipOptimizer(src: string) {
   if (!/^https?:\/\//.test(src)) return false
   try {
-    return !OPTIMIZABLE_HOSTS.has(new URL(src).hostname)
+    const url = new URL(src)
+    if (!OPTIMIZABLE_HOSTS.has(url.hostname)) return true
+    // WebP assets on the CDN are already resized & compressed; serve directly from Cloudflare.
+    return /\.webp$/i.test(url.pathname)
   } catch {
     return true
   }
