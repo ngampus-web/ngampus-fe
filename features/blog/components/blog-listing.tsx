@@ -99,7 +99,7 @@ export async function BlogListing({ searchParams }: BlogPageProps) {
           </p>
         ) : (
           <div className="grid w-full gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visible.map((post) => (
+            {visible.map((post, index) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
@@ -109,6 +109,7 @@ export async function BlogListing({ searchParams }: BlogPageProps) {
                   src={post.coverUrl}
                   alt=""
                   sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
+                  preload={index < 3}
                 />
                 <div className="flex flex-col gap-1 px-1">
                   <h3 className="text-lg font-semibold tracking-[-0.02em] text-black">

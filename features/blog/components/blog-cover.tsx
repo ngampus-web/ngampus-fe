@@ -1,6 +1,17 @@
 import Image from "next/image"
 
-/** Cover image from the CDN (remote URLs skip the optimizer). */
+const OPTIMIZABLE_HOSTS = new Set(["cdn.ngampus.co.id"])
+
+function shouldSkipOptimizer(src: string) {
+  if (!/^https?:\/\//.test(src)) return false
+  try {
+    return !OPTIMIZABLE_HOSTS.has(new URL(src).hostname)
+  } catch {
+    return true
+  }
+}
+
+/** Cover image from the CDN (optimized via Next.js for configured CDN hosts). */
 export function BlogCover({
   src,
   alt,
@@ -24,7 +35,7 @@ export function BlogCover({
       height={900}
       sizes={sizes}
       preload={preload}
-      unoptimized={/^https?:\/\//.test(src)}
+      unoptimized={shouldSkipOptimizer(src)}
       className="aspect-video h-auto w-full rounded-2xl object-cover"
     />
   )
