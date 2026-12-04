@@ -1,7 +1,8 @@
-import Image from "next/image"
+import { Check, ChevronDown, Info, Wallet } from "lucide-react"
 
 import { CreatorBannerSubmit } from "@/features/creator/components/creator-banner-submit"
 import { CreatorExamples } from "@/features/creator/components/creator-examples"
+import { CreatorGuideNav } from "@/features/creator/components/creator-guide-nav"
 import { CreatorHeader } from "@/features/creator/components/creator-header"
 import { PAGE_DEFAULTS } from "@/features/content/defaults"
 import type { PageContent } from "@/features/content/api"
@@ -61,7 +62,7 @@ function PlatformIcon({ icon }: { icon: string }) {
   }
 
   return (
-    <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden>
+    <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
       <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.487 3.24H4.3l13.31 17.403Z" />
     </svg>
   )
@@ -82,87 +83,148 @@ export function CreatorLanding({
     sections: campaignSections,
     joinSteps: creatorJoinSteps,
   } = content
+
   return (
     <div className="flex min-h-svh flex-col bg-white">
       <CreatorHeader />
-      <article className="mx-auto flex w-full max-w-[1100px] flex-col gap-4 px-5 py-10 md:px-10 lg:py-14">
-        {content.banner?.imageUrl ? (
-          <>
-            <h1 className="sr-only">Ngampus Creator</h1>
+      <article className="mx-auto flex w-full max-w-[1180px] flex-col gap-12 px-5 py-8 md:px-10 lg:gap-16 lg:py-12">
+        <div className="flex min-w-0 flex-col gap-5">
+          <h1 className="sr-only">{content.title}</h1>
+          {content.banner?.imageUrl && (
             <CreatorBannerSubmit
               imageUrl={content.banner.imageUrl}
               destination={content.banner.destination}
             />
-          </>
-        ) : (
-          <div className="relative flex min-h-[220px] items-center overflow-hidden rounded-[24px] bg-plum-700 px-6 py-8 text-white md:px-10 lg:min-h-[260px]">
-            <div className="relative z-10 flex max-w-[520px] flex-col gap-4">
-              <h1 className="text-[32px] leading-[1.15] font-medium tracking-[-0.02em] md:text-[44px]">
-                {content.title}
-              </h1>
-              <p className="text-sm leading-6 tracking-[-0.02em] text-white/80 md:text-base">
-                {content.description}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <CreatorBannerSubmit label={content.submitLabel} />
-              </div>
-            </div>
-            {content.imageUrl && (
-              <Image
-                src={content.imageUrl}
-                unoptimized
-                alt=""
-                width={655}
-                height={961}
-                sizes="220px"
-                className="pointer-events-none absolute right-4 bottom-0 hidden h-[240px] w-auto object-contain md:block"
-              />
-            )}
-          </div>
-        )}
-        <section className="flex flex-col gap-6 py-4">
-          <h2 className="text-[32px] leading-[1.2] font-medium tracking-[-0.02em]">
-            {content.joinTitle}
-          </h2>
-          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          )}
+          <CreatorGuideNav />
+        </div>
+
+        <section id="creator-cara-ikut" className="scroll-mt-24">
+          <GuideHeading
+            eyebrow="Mulai dari sini"
+            title={content.joinTitle}
+            description="Kenali alurnya dulu, lalu mulai berkarya dengan caramu sendiri."
+          />
+          <ol className="mt-7 grid gap-4 md:grid-cols-3">
             {creatorJoinSteps.map((step, index) => (
               <li
                 key={step.title}
-                className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-5"
+                className="flex min-w-0 flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6"
               >
-                <span className="flex size-8 items-center justify-center rounded-full bg-primary text-sm font-medium text-white">
-                  {index + 1}
+                <span className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                  {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-base font-semibold tracking-[-0.02em]">
+                <h3 className="text-base leading-6 font-semibold tracking-[-0.02em] text-plum-900">
                   {step.title}
                 </h3>
-                <p className="text-sm leading-6 tracking-[-0.02em] text-subtle">
-                  {step.body}
-                </p>
+                <p className="text-sm leading-6 text-subtle">{step.body}</p>
               </li>
             ))}
           </ol>
         </section>
-        <section className="flex flex-col gap-4 rounded-2xl border border-line p-5 md:p-6">
-          <h2 className="text-base font-semibold tracking-[-0.02em]">
-            Syarat Social Media
-          </h2>
-          <div className="grid gap-4 md:grid-cols-3">
+
+        <section id="creator-reward" className="scroll-mt-24">
+          <GuideHeading
+            eyebrow="Fee & bonus"
+            title="Kontenmu punya nilai"
+            description="Lihat pencapaian dan reward untuk setiap platform. Reward mengikuti hasil verifikasi kontenmu."
+          />
+          <div className="mt-7 grid gap-4 md:grid-cols-3">
+            {campaignFees.map((fee) => {
+              const platform = campaignPlatforms.find(
+                (item) => item.name === fee.name
+              )
+              return (
+                <div
+                  key={fee.name}
+                  className="min-w-0 rounded-2xl border border-line bg-white p-5 sm:p-6"
+                >
+                  <div className="mb-6 flex items-center gap-3">
+                    <span
+                      className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white"
+                      aria-hidden
+                    >
+                      {platform ? (
+                        <PlatformIcon icon={platform.icon} />
+                      ) : (
+                        <Wallet className="size-5" />
+                      )}
+                    </span>
+                    <h3 className="text-base font-semibold text-plum-900">
+                      {fee.name}
+                    </h3>
+                  </div>
+                  <div className="mb-2 flex justify-between gap-3 text-xs text-subtle">
+                    <span>Pencapaian</span>
+                    <span>Reward</span>
+                  </div>
+                  <ul className="divide-y divide-line">
+                    {fee.text.split("\n").map((tier) => {
+                      const [goal, ...reward] = tier.split("→")
+                      return (
+                        <li
+                          key={tier}
+                          className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-4 text-sm leading-6"
+                        >
+                          {reward.length ? (
+                            <>
+                              <span className="text-subtle">
+                                {goal.trim().replace(/^Mencapai\s+/i, "")}
+                              </span>
+                              <span className="font-semibold text-plum-900">
+                                {reward.join("→").trim()}
+                              </span>
+                            </>
+                          ) : (
+                            <span>{tier}</span>
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              )
+            })}
+          </div>
+          <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-subtle">
+            <Info className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+            {campaignFeeNote}
+          </p>
+        </section>
+
+        <section
+          id="creator-platform"
+          className="scroll-mt-24 rounded-[28px] bg-surface-lilac p-5 sm:p-8"
+        >
+          <GuideHeading
+            eyebrow="Syarat media sosial"
+            title="Pilih platform yang paling kamu banget"
+            description="Sebelum membuat konten, pastikan akun dan formatnya sudah sesuai panduan berikut."
+          />
+          <div className="mt-7 grid gap-4 lg:grid-cols-3">
             {campaignPlatforms.map((platform) => (
               <div
                 key={platform.name}
-                className="flex flex-col gap-4 rounded-[12px] border border-line p-4"
+                className="flex min-w-0 flex-col gap-5 rounded-2xl bg-white p-5 sm:p-6"
               >
-                <span className="flex size-12 items-center justify-center rounded-[12px] bg-primary text-white">
-                  <PlatformIcon icon={platform.icon} />
-                </span>
-                <h3 className="text-base font-semibold tracking-[-0.02em]">
-                  {platform.name}
-                </h3>
-                <ul className="list-disc space-y-1 pl-5 text-sm leading-6 tracking-[-0.02em]">
+                <div className="flex items-center gap-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+                    <PlatformIcon icon={platform.icon} />
+                  </span>
+                  <h3 className="font-semibold text-plum-900">
+                    {platform.name}
+                  </h3>
+                </div>
+                <ul className="space-y-4 text-sm leading-6 text-subtle [&_strong]:font-medium [&_strong]:text-plum-900">
                   {platform.items.map((item) => (
-                    <li key={item}>
-                      <GuideItem text={item} />
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check
+                        className="mt-1 size-4 shrink-0 text-primary"
+                        aria-hidden
+                      />
+                      <span className="min-w-0">
+                        <GuideItem text={item} />
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -171,62 +233,91 @@ export function CreatorLanding({
           </div>
         </section>
 
-        <section className="flex flex-col gap-4 rounded-2xl border border-line p-5 md:p-6">
-          <h2 className="text-base font-semibold tracking-[-0.02em]">
-            Fee & Bonus
-          </h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            {campaignFees.map((fee) => (
-              <div
-                key={fee.name}
-                className="flex flex-col gap-2 rounded-[12px] border border-line p-4"
+        <CreatorExamples video={examples.video} post={examples.post} />
+
+        <section id="creator-panduan" className="scroll-mt-24">
+          <GuideHeading
+            eyebrow="Biar kontenmu siap"
+            title="Berkarya dengan panduan yang jelas"
+            description="Baca poin-poin ini sebelum mengirim konten untuk diverifikasi."
+          />
+          <ul className="mt-7 grid gap-3 md:grid-cols-2">
+            {campaignContentRules.map((item, index) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 rounded-2xl border border-line p-5 text-sm leading-6 text-subtle [&_strong]:font-semibold [&_strong]:text-plum-900"
               >
-                <h3 className="text-sm font-semibold tracking-[-0.02em]">
-                  {fee.name}
-                </h3>
-                <ul className="space-y-3 text-sm leading-6 tracking-[-0.02em]">
-                  {fee.text.split("\n").map((tier) => (
-                    <li key={tier}>{tier}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <p className="text-sm leading-6 tracking-[-0.02em] text-subtle">
-            {campaignFeeNote}
-          </p>
-          <h3 className="text-sm font-semibold tracking-[-0.02em]">
-            Ketentuan & Mekanisme Konten
-          </h3>
-          <ul className="list-disc space-y-1 pl-5 text-sm leading-6 tracking-[-0.02em]">
-            {campaignContentRules.map((item) => (
-              <li key={item}>
-                <GuideItem text={item} lead />
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                  {index + 1}
+                </span>
+                <span className="min-w-0">
+                  <GuideItem text={item} lead />
+                </span>
               </li>
             ))}
           </ul>
+          {campaignSections.length > 0 && (
+            <div className="mt-6 divide-y divide-line rounded-2xl border border-line px-5 sm:px-6">
+              {campaignSections.map((section) => (
+                <details key={section.title} className="group py-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-plum-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+                    {section.title}
+                    <ChevronDown
+                      className="size-5 shrink-0 text-subtle transition-transform group-open:rotate-180"
+                      aria-hidden
+                    />
+                  </summary>
+                  <ul className="mt-5 list-disc space-y-3 pl-5 text-sm leading-6 text-subtle [&_strong]:font-medium [&_strong]:text-plum-900">
+                    {section.items.map((item) => (
+                      <li key={item}>
+                        <GuideItem text={item} lead />
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </div>
+          )}
         </section>
 
-        <CreatorExamples video={examples.video} post={examples.post} />
-
-        {campaignSections.map((section) => (
-          <section
-            key={section.title}
-            className="flex flex-col gap-3 rounded-2xl border border-line p-5 md:p-6"
-          >
-            <h2 className="text-base font-semibold tracking-[-0.02em]">
-              {section.title}
+        <section className="flex flex-col items-start gap-5 rounded-[28px] bg-plum-700 p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-8">
+          <div className="min-w-0">
+            <h2 className="text-2xl leading-tight font-semibold tracking-tight">
+              Siap bagikan ceritamu?
             </h2>
-            <ul className="list-disc space-y-1 pl-5 text-sm leading-6 tracking-[-0.02em]">
-              {section.items.map((item) => (
-                <li key={item}>
-                  <GuideItem text={item} lead />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+            <p className="mt-2 max-w-lg text-sm leading-6 text-white/80">
+              Cek kembali panduannya, lalu kirim kontenmu melalui Ngampus
+              Creator.
+            </p>
+          </div>
+          <CreatorBannerSubmit
+            label={content.submitLabel}
+            className="h-12 px-6"
+          />
+        </section>
       </article>
+    </div>
+  )
+}
+
+function GuideHeading({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string
+  title: string
+  description: string
+}) {
+  return (
+    <div className="max-w-2xl">
+      <p className="mb-2 text-xs font-semibold tracking-widest text-primary uppercase">
+        {eyebrow}
+      </p>
+      <h2 className="text-2xl leading-tight font-semibold tracking-[-0.03em] text-plum-900 sm:text-[30px]">
+        {title}
+      </h2>
+      <p className="mt-3 text-sm leading-6 text-subtle">{description}</p>
     </div>
   )
 }

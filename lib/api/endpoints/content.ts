@@ -91,14 +91,19 @@ export const contentApi = {
       () => get<ContentFaq[]>("/content/faqs", { placement }),
       fallback
     ),
-  /** No static examples exist: an empty result hides the section. */
-  creatorExamples: () =>
+  /** Successful CMS results are authoritative; use the supplied UI fallback only on failure. */
+  creatorExamples: (
+    fallback: { video: CreatorExample[]; post: CreatorExample[] } = {
+      video: [],
+      post: [],
+    }
+  ) =>
     withFallback(
       () =>
         get<{ video: CreatorExample[]; post: CreatorExample[] }>(
           "/content/creator-examples"
         ),
-      { video: [], post: [] }
+      fallback
     ),
   settings: (fallback: SiteSettings) =>
     withFallback(() => get<SiteSettings>("/content/settings"), fallback),
