@@ -16,10 +16,10 @@ export function CreatorHeader() {
 
   return (
     <header className="border-b border-line bg-white">
-      <div className="mx-auto flex h-17 w-full max-w-[1120px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 md:px-10">
+      <div className="mx-auto flex h-17 w-full max-w-[1180px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 md:px-10">
         <div className="flex shrink-0 items-center gap-3">
-          <Logo className="h-auto w-36 sm:h-10 sm:w-auto" />
-          <span className="hidden text-sm font-medium tracking-[-0.02em] text-subtle sm:inline">
+          <Logo className="h-auto w-32 sm:h-10 sm:w-auto" />
+          <span className="hidden rounded-full bg-surface-lilac px-3 py-1.5 text-xs font-semibold text-plum-700 sm:inline">
             Creator
           </span>
         </div>
@@ -29,7 +29,7 @@ export function CreatorHeader() {
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link
               href={user.isCreator ? "/creator/dashboard" : "/creator/daftar"}
-              className="flex min-w-0 items-center gap-2 text-sm font-medium tracking-[-0.02em]"
+              className="flex min-w-0 items-center gap-2 text-sm font-medium tracking-[-0.02em] text-plum-900"
             >
               <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary sm:size-9">
                 <UserRound className="size-4" aria-hidden />

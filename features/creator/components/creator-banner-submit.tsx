@@ -12,10 +12,12 @@ export function CreatorBannerSubmit({
   label = "Submit Konten",
   imageUrl,
   destination = "automatic",
+  className,
 }: {
   label?: string
   imageUrl?: string | null
   destination?: CreatorBannerDestination
+  className?: string
 }) {
   const user = useAuthStore((s) => s.user)
   const href =
@@ -35,14 +37,14 @@ export function CreatorBannerSubmit({
     return (
       <Link
         href={href}
-        className="block overflow-hidden rounded-2xl bg-plum-700 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-primary md:rounded-3xl"
+        className="block w-full min-w-0 overflow-hidden rounded-2xl bg-plum-700 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-primary md:rounded-3xl"
       >
         <Image
           src={imageUrl}
           alt={action}
           width={5400}
           height={1440}
-          sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 80px), 1020px"
+          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1179px) calc(100vw - 80px), 1100px"
           loading="eager"
           unoptimized
           className="h-auto w-full"
@@ -52,7 +54,7 @@ export function CreatorBannerSubmit({
   }
 
   return (
-    <Button asChild size="pill" variant="white">
+    <Button asChild size="pill" variant="white" className={className}>
       <Link href={href}>{label}</Link>
     </Button>
   )
