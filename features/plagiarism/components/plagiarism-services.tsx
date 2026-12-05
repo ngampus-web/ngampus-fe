@@ -64,6 +64,7 @@ export function PlagiarismServices({
                       src={artwork}
                       alt=""
                       sizes="160px"
+                      preload
                       className="mx-auto size-40 object-contain"
                     />
                   )}

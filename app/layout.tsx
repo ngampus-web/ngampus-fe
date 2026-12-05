@@ -76,6 +76,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="preconnect" href="https://cdn.ngampus.co.id" />
+        <link rel="dns-prefetch" href="https://cdn.ngampus.co.id" />
+      </head>
       <body className="flex min-h-full flex-col">
         <PreviewBanner />
         <SiteChrome

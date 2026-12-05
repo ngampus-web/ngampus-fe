@@ -73,7 +73,8 @@ export function PromoCarousel({
                   height={512}
                   sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1120px) calc(100vw - 80px), 1040px"
                   preload={index === 0}
-                  loading={index === 0 ? undefined : "lazy"}
+                  loading={index === 0 ? undefined : "eager"}
+                  fetchPriority={index === 0 ? "high" : "low"}
                   unoptimized={shouldSkipImageOptimizer(slide.image)}
                   className="h-auto w-full"
                 />
