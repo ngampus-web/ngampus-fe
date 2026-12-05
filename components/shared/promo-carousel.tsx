@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
+import { shouldSkipImageOptimizer } from "@/lib/image"
 import { cn } from "@/lib/utils"
 
 import type { PromoSlide } from "./promo-slides"
@@ -68,11 +69,12 @@ export function PromoCarousel({
                 <Image
                   src={slide.image}
                   alt={slide.alt}
-                  width={5400}
-                  height={1440}
+                  width={1920}
+                  height={512}
                   sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1120px) calc(100vw - 80px), 1040px"
-                  loading="eager"
-                  unoptimized={/^https?:\/\//.test(slide.image)}
+                  preload={index === 0}
+                  loading={index === 0 ? undefined : "lazy"}
+                  unoptimized={shouldSkipImageOptimizer(slide.image)}
                   className="h-auto w-full"
                 />
               </Link>

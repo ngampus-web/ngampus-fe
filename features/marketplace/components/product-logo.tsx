@@ -1,6 +1,7 @@
 import { Package } from "lucide-react"
 import Image from "next/image"
 
+import { shouldSkipImageOptimizer } from "@/lib/image"
 import { cn } from "@/lib/utils"
 
 /** Product logo from the CDN, or a neutral icon when none is uploaded. */
@@ -30,7 +31,7 @@ export function ProductLogo({
       alt=""
       width={56}
       height={56}
-      unoptimized={/^https?:\/\//.test(src)}
+      unoptimized={shouldSkipImageOptimizer(src)}
       className={cn("size-14 shrink-0 rounded-xl object-cover", className)}
     />
   )

@@ -6,6 +6,7 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { creatorEntryHref } from "@/features/creator/services/creator-rules"
 import { useAuthStore } from "@/lib/stores/auth"
+import { shouldSkipImageOptimizer } from "@/lib/image"
 import type { CreatorBannerDestination } from "@/features/content/defaults/creator"
 
 export function CreatorBannerSubmit({
@@ -42,11 +43,11 @@ export function CreatorBannerSubmit({
         <Image
           src={imageUrl}
           alt={action}
-          width={5400}
-          height={1440}
+          width={1920}
+          height={512}
           sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1179px) calc(100vw - 80px), 1100px"
-          loading="eager"
-          unoptimized
+          preload
+          unoptimized={shouldSkipImageOptimizer(imageUrl)}
           className="h-auto w-full"
         />
       </Link>

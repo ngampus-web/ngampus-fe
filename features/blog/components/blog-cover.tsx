@@ -1,20 +1,8 @@
 import Image from "next/image"
 
-const OPTIMIZABLE_HOSTS = new Set(["cdn.ngampus.co.id"])
+import { shouldSkipImageOptimizer } from "@/lib/image"
 
-function shouldSkipOptimizer(src: string) {
-  if (!/^https?:\/\//.test(src)) return false
-  try {
-    const url = new URL(src)
-    if (!OPTIMIZABLE_HOSTS.has(url.hostname)) return true
-    // WebP assets on the CDN are already resized & compressed; serve directly from Cloudflare.
-    return /\.webp$/i.test(url.pathname)
-  } catch {
-    return true
-  }
-}
-
-/** Cover image from the CDN (optimized via Next.js for configured CDN hosts). */
+/** Cover image from the CDN (optimized via Next.js when not already WebP). */
 export function BlogCover({
   src,
   alt,
@@ -38,7 +26,7 @@ export function BlogCover({
       height={900}
       sizes={sizes}
       preload={preload}
-      unoptimized={shouldSkipOptimizer(src)}
+      unoptimized={shouldSkipImageOptimizer(src)}
       className="aspect-video h-auto w-full rounded-2xl object-cover"
     />
   )

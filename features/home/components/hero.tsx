@@ -3,6 +3,7 @@ import Link from "next/link"
 import type { PageContent } from "@/features/content/api"
 
 import { hero } from "@/features/home/data/home"
+import { shouldSkipImageOptimizer } from "@/lib/image"
 
 export function Hero({ content }: { content?: PageContent<"home">["hero"] }) {
   const copy = content ?? hero
@@ -29,7 +30,7 @@ export function Hero({ content }: { content?: PageContent<"home">["hero"] }) {
       {content?.imageUrl && (
         <Image
           src={content.imageUrl}
-          unoptimized
+          unoptimized={shouldSkipImageOptimizer(content.imageUrl)}
           alt="Maskot Ngampus"
           width={660}
           height={861}
